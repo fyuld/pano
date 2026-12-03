@@ -1,4 +1,4 @@
-import { collectErrorEntries } from "./errors";
+import { collectErrorEntries } from './errors'
 
 export const aggregateThrows = (files: string[]) =>
   collectErrorEntries(files).flatMap((entry) =>
@@ -8,5 +8,5 @@ export const aggregateThrows = (files: string[]) =>
       line: at.line,
       instantiation: at.instantiation,
       inheritancePath: entry.inheritancePath,
-    })),
-  );
+    }))
+  )

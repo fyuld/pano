@@ -97,7 +97,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 434,
+    "line": 408,
     "code": ".split(',')",
     "package": "fyuld-pano",
     "language": "typescript",
@@ -110,7 +110,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 433,
+    "line": 407,
     "code": ".join(',')",
     "package": "fyuld-pano",
     "language": "typescript",
@@ -201,11 +201,50 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 28,
+    "line": 29,
     "code": "if (!file.endsWith('.ts')) continue",
     "package": "fyuld-pano",
     "language": "typescript",
-    "numUsed": 5
+    "numUsed": 8
+  },
+  {
+    "value": "'.ts'",
+    "name": "endsWith",
+    "type": "string",
+    "length": 3,
+    "usage": "function",
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 44,
+    "code": "if (!file.endsWith('.ts')) continue",
+    "package": "fyuld-pano",
+    "language": "typescript",
+    "numUsed": 8
+  },
+  {
+    "value": "'.ts'",
+    "name": "endsWith",
+    "type": "string",
+    "length": 3,
+    "usage": "function",
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 113,
+    "code": "if (!file.endsWith('.ts')) continue",
+    "package": "fyuld-pano",
+    "language": "typescript",
+    "numUsed": 8
+  },
+  {
+    "value": "'.ts'",
+    "name": "endsWith",
+    "type": "string",
+    "length": 3,
+    "usage": "function",
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 143,
+    "code": "if (!file.endsWith('.ts')) continue",
+    "package": "fyuld-pano",
+    "language": "typescript",
+    "numUsed": 8
   },
   {
     "value": "'.ts'",
@@ -214,11 +253,11 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 59,
+    "line": 74,
     "code": ".filter((file) => file.endsWith('.ts'))",
     "package": "fyuld-pano",
     "language": "typescript",
-    "numUsed": 5
+    "numUsed": 8
   },
   {
     "value": "'.ts'",
@@ -227,11 +266,11 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 297,
+    "line": 276,
     "code": "if (!file.endsWith('.ts')) continue",
     "package": "fyuld-pano",
     "language": "typescript",
-    "numUsed": 5
+    "numUsed": 8
   },
   {
     "value": "'.ts'",
@@ -240,11 +279,11 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 364,
+    "line": 343,
     "code": "} else if (inputPath.endsWith('.ts')) {",
     "package": "fyuld-pano",
     "language": "typescript",
-    "numUsed": 5
+    "numUsed": 8
   },
   {
     "value": "'.ts'",
@@ -253,11 +292,11 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 365,
+    "line": 344,
     "code": "const base = path.basename(inputPath, '.ts')",
     "package": "fyuld-pano",
     "language": "typescript",
-    "numUsed": 5
+    "numUsed": 8
   },
   {
     "value": "'/'",
@@ -266,7 +305,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 32,
+    "line": 40,
     "code": "const pkg = typeof rel === 'string' ? (rel.split('/')[0] ?? '') : ''",
     "package": "fyuld-pano",
     "language": "typescript",
@@ -279,7 +318,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 53,
+    "line": 52,
     "code": "const parts = pattern.split('/')",
     "package": "fyuld-pano",
     "language": "typescript",
@@ -292,7 +331,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 262,
+    "line": 241,
     "code": "const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2)",
     "package": "fyuld-pano",
     "language": "typescript",
@@ -305,7 +344,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 262,
+    "line": 241,
     "code": "const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2)",
     "package": "fyuld-pano",
     "language": "typescript",

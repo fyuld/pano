@@ -1,36 +1,45 @@
-name,kind,file,line,code,package,language
-ParsedSource,type,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,3,export type ParsedSource = { file: string; ast: ts.SourceFile };,fyuld-pano,typescript
-ClassConstructorAccessor,type,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,5,export type ClassConstructorAccessor =,fyuld-pano,typescript
-ClassConstructorCategory,type,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,11,export type ClassConstructorCategory = "Object" | "Error" | "Other";,fyuld-pano,typescript
-ClassConstructorRow,type,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,13,export type ClassConstructorRow = {,fyuld-pano,typescript
-DeclarationKind,type,fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts,8,type DeclarationKind =,fyuld-pano,typescript
-ErrorReason,type,fyuld-pano/src/assessments/errors/error-declarations.ts,3,export type ErrorReason = "extends-error" | "error-postfix" | "thrown";,fyuld-pano,typescript
-DeclaredError,type,fyuld-pano/src/assessments/errors/error-declarations.ts,5,export type DeclaredError = {,fyuld-pano,typescript
-ErrorLocation,type,fyuld-pano/src/assessments/errors/errors.ts,5,export type ErrorLocation = {,fyuld-pano,typescript
-ThrownAt,type,fyuld-pano/src/assessments/errors/errors.ts,10,export type ThrownAt = ErrorLocation & {,fyuld-pano,typescript
-ErrorEntry,type,fyuld-pano/src/assessments/errors/errors.ts,14,export type ErrorEntry = {,fyuld-pano,typescript
-ErrorsReport,type,fyuld-pano/src/assessments/errors/errors.ts,22,export type ErrorsReport = {,fyuld-pano,typescript
-StepKind,type,fyuld-pano/src/bdd/generate-bdd-steps-for-ux.ts,1,type StepKind = "Given" | "When" | "Then";,fyuld-pano,typescript
-CompiledPrinciple,type,fyuld-pano/src/cli/principles-compile.ts,7,export type CompiledPrinciple = {,fyuld-pano,typescript
-PrincipleValidation,type,fyuld-pano/src/cli/principles-verify.ts,7,export type PrincipleValidation = {,fyuld-pano,typescript
-FindingBucket,type,fyuld-pano/src/collectors/collect-findings.ts,6,export type FindingBucket = { key: string; file: string; findings: Finding[] },fyuld-pano,typescript
-FindingSpec,type,fyuld-pano/src/collectors/collect-findings.ts,8,type FindingSpec = {,fyuld-pano,typescript
-OccurrenceBucket,type,fyuld-pano/src/collectors/collect-occurrences.ts,15,export type OccurrenceBucket = {,fyuld-pano,typescript
-ObservedDirectories,type,fyuld-pano/src/datamodel/config/PanOpticumConfig.ts,3,export type ObservedDirectories = {,fyuld-pano,typescript
-PanOpticumConfig,type,fyuld-pano/src/datamodel/config/PanOpticumConfig.ts,8,export type PanOpticumConfig = {,fyuld-pano,typescript
-NotApplicable,type,fyuld-pano/src/datamodel/entities/common.ts,2,export type NotApplicable = typeof NotApplicable,fyuld-pano,typescript
-Finding,type,fyuld-pano/src/datamodel/entities/finding.ts,4,export type Finding = {,fyuld-pano,typescript
-BehaviorScanner,type,fyuld-pano/src/datamodel/entities/finding.ts,12,export type BehaviorScanner = (occurrences: Occurrence[]) => Finding[],fyuld-pano,typescript
-Occurrence,type,fyuld-pano/src/datamodel/entities/occurrence.ts,3,export type Occurrence = {,fyuld-pano,typescript
-CodeScanner,type,fyuld-pano/src/datamodel/entities/occurrence.ts,11,export type CodeScanner<Ast> = (ast: Ast) => Occurrence[],fyuld-pano,typescript
-QualityCriteria,type,fyuld-pano/src/datamodel/entities/principle.ts,1,export type QualityCriteria =,fyuld-pano,typescript
-PrinciplePreferences,type,fyuld-pano/src/datamodel/entities/principle.ts,35,export type PrinciplePreferences = {,fyuld-pano,typescript
-Principle,type,fyuld-pano/src/datamodel/entities/principle.ts,41,export type Principle = {,fyuld-pano,typescript
-Remark,type,fyuld-pano/src/datamodel/entities/remark.ts,5,export type Remark = {,fyuld-pano,typescript
-PrincipleRunner,type,fyuld-pano/src/datamodel/entities/remark.ts,14,export type PrincipleRunner = (,fyuld-pano,typescript
-ScannedRow,type,fyuld-pano/src/datamodel/entities/scanned-row.ts,3,export type ScannedRow = {,fyuld-pano,typescript
-TerraformDeclaration,type,fyuld-pano/src/languages/terraform/parser.ts,1,export type TerraformDeclaration = {,fyuld-pano,typescript
-TerraformStringLiteral,type,fyuld-pano/src/languages/terraform/parser.ts,8,export type TerraformStringLiteral = {,fyuld-pano,typescript
-Comment,type,fyuld-pano/src/languages/typescript/comments.ts,3,export type Comment = {,fyuld-pano,typescript
-PrincipleVerdict,type,fyuld-pano/src/principles/run-principles.ts,5,export type PrincipleVerdict = {,fyuld-pano,typescript
-ViolationRow,type,fyuld-pano/src/principles/violation-to-be-renamed-to-remark.ts,3,export type ViolationRow = Finding,fyuld-pano,typescript
+name,kind,exported,file,line,code,package,language
+ParsedSource,type,true,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,3,export type ParsedSource = { file: string; ast: ts.SourceFile },fyuld-pano,typescript
+ClassConstructorAccessor,type,true,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,5,export type ClassConstructorAccessor =,fyuld-pano,typescript
+ClassConstructorCategory,type,true,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,8,export type ClassConstructorCategory = 'Object' | 'Error' | 'Other',fyuld-pano,typescript
+ClassConstructorDeclaration,type,true,fyuld-pano/src/assessments/class-constructors/class-constructors.ts,10,export type ClassConstructorDeclaration = {,fyuld-pano,typescript
+PresentBranch,type,false,fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts,29,type PresentBranch = 'whenTrue' | 'whenFalse',fyuld-pano,typescript
+TestedValue,type,false,fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts,31,type TestedValue = { value: ts.Expression; presentBranch: PresentBranch },fyuld-pano,typescript
+DeclarationKind,type,false,fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts,8,type DeclarationKind =,fyuld-pano,typescript
+ErrorReason,type,true,fyuld-pano/src/assessments/errors/error-declarations.ts,3,export type ErrorReason = 'extends-error' | 'error-postfix' | 'thrown',fyuld-pano,typescript
+ErrorDeclaration,type,true,fyuld-pano/src/assessments/errors/error-declarations.ts,5,export type ErrorDeclaration = {,fyuld-pano,typescript
+ErrorLocation,type,true,fyuld-pano/src/assessments/errors/errors.ts,5,export type ErrorLocation = {,fyuld-pano,typescript
+ThrowStatement,type,true,fyuld-pano/src/assessments/errors/errors.ts,10,export type ThrowStatement = ErrorLocation & {,fyuld-pano,typescript
+ErrorEntry,type,true,fyuld-pano/src/assessments/errors/errors.ts,14,export type ErrorEntry = {,fyuld-pano,typescript
+ErrorsReport,type,true,fyuld-pano/src/assessments/errors/errors.ts,22,export type ErrorsReport = {,fyuld-pano,typescript
+LineOf,type,false,fyuld-pano/src/assessments/module-exports/scan-module-exports.ts,26,type LineOf = (node: ts.Node) => number,fyuld-pano,typescript
+StepKind,type,false,fyuld-pano/src/bdd/generate-bdd-steps-for-ux.ts,1,type StepKind = 'Given' | 'When' | 'Then',fyuld-pano,typescript
+PrincipleValidation,type,true,fyuld-pano/src/cli/principles-verify.ts,7,export type PrincipleValidation = {,fyuld-pano,typescript
+FindingBucket,type,true,fyuld-pano/src/collectors/collect-findings.ts,6,export type FindingBucket = { key: string; file: string; findings: Finding[] },fyuld-pano,typescript
+FindingSpec,type,false,fyuld-pano/src/collectors/collect-findings.ts,8,type FindingSpec = {,fyuld-pano,typescript
+OccurrenceBucket,type,true,fyuld-pano/src/collectors/collect-occurrences.ts,23,export type OccurrenceBucket = {,fyuld-pano,typescript
+ObservedDirectories,type,true,fyuld-pano/src/datamodel/config/PanOpticumConfig.ts,3,export type ObservedDirectories = {,fyuld-pano,typescript
+PanOpticumConfig,type,true,fyuld-pano/src/datamodel/config/PanOpticumConfig.ts,8,export type PanOpticumConfig = {,fyuld-pano,typescript
+NotApplicable,type,true,fyuld-pano/src/datamodel/entities/common.ts,2,export type NotApplicable = typeof NotApplicable,fyuld-pano,typescript
+DefaultParameterDeclaration,type,true,fyuld-pano/src/datamodel/entities/default-parameter-declaration.ts,1,export type DefaultParameterDeclaration = {,fyuld-pano,typescript
+FallbackOperator,type,true,fyuld-pano/src/datamodel/entities/fallback-expression.ts,3,export type FallbackOperator = 'nullish' | 'or' | typeof TERNARY,fyuld-pano,typescript
+FallbackExpression,type,true,fyuld-pano/src/datamodel/entities/fallback-expression.ts,5,export type FallbackExpression = {,fyuld-pano,typescript
+Finding,type,true,fyuld-pano/src/datamodel/entities/finding.ts,4,export type Finding = {,fyuld-pano,typescript
+BehaviorScanner,type,true,fyuld-pano/src/datamodel/entities/finding.ts,12,export type BehaviorScanner = (occurrences: Occurrence[]) => Finding[],fyuld-pano,typescript
+ExportKind,type,true,fyuld-pano/src/datamodel/entities/module-exports.ts,3,export type ExportKind =,fyuld-pano,typescript
+ModuleExport,type,true,fyuld-pano/src/datamodel/entities/module-exports.ts,16,export type ModuleExport = {,fyuld-pano,typescript
+ModuleExports,type,true,fyuld-pano/src/datamodel/entities/module-exports.ts,22,export type ModuleExports = {,fyuld-pano,typescript
+Occurrence,type,true,fyuld-pano/src/datamodel/entities/occurrence.ts,3,export type Occurrence = {,fyuld-pano,typescript
+CodeScanner,type,true,fyuld-pano/src/datamodel/entities/occurrence.ts,11,export type CodeScanner<Ast> = (ast: Ast) => Occurrence[],fyuld-pano,typescript
+QualityCriteria,type,true,fyuld-pano/src/datamodel/entities/principle.ts,1,export type QualityCriteria =,fyuld-pano,typescript
+PrinciplePreferences,type,true,fyuld-pano/src/datamodel/entities/principle.ts,35,export type PrinciplePreferences = {,fyuld-pano,typescript
+Principle,type,true,fyuld-pano/src/datamodel/entities/principle.ts,41,export type Principle = {,fyuld-pano,typescript
+Remark,type,true,fyuld-pano/src/datamodel/entities/remark.ts,5,export type Remark = {,fyuld-pano,typescript
+PrincipleRunner,type,true,fyuld-pano/src/datamodel/entities/remark.ts,14,export type PrincipleRunner = (,fyuld-pano,typescript
+ScannedRow,type,true,fyuld-pano/src/datamodel/entities/scanned-row.ts,3,export type ScannedRow = {,fyuld-pano,typescript
+TerraformDeclaration,type,true,fyuld-pano/src/languages/terraform/parser.ts,1,export type TerraformDeclaration = {,fyuld-pano,typescript
+TerraformStringLiteral,type,true,fyuld-pano/src/languages/terraform/parser.ts,8,export type TerraformStringLiteral = {,fyuld-pano,typescript
+CommentLexeme,type,true,fyuld-pano/src/languages/typescript/comments.ts,3,export type CommentLexeme = {,fyuld-pano,typescript
+LoadedPrinciple,type,true,fyuld-pano/src/principles/load-principles.ts,7,export type LoadedPrinciple = {,fyuld-pano,typescript
+PrincipleVerdict,type,true,fyuld-pano/src/principles/run-principles.ts,5,export type PrincipleVerdict = {,fyuld-pano,typescript
+ViolationRow,type,true,fyuld-pano/src/principles/violation-to-be-renamed-to-remark.ts,3,export type ViolationRow = Finding,fyuld-pano,typescript

@@ -1,4 +1,1 @@
-export {
-  PanOpticumConfig,
-  ObservedDirectories,
-} from './PanOpticumConfig'
+export { PanOpticumConfig, ObservedDirectories } from './PanOpticumConfig'

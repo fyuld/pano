@@ -37,19 +37,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.SuperDuper = void 0;
 const fs = __importStar(require("fs"));
 const path = __importStar(require("path"));
-const pano_engine_1 = require("@fyuld/pano-engine");
-const principles_compile_1 = require("./principles-compile");
-const principles_verify_1 = require("./principles-verify");
-const render_run_report_1 = require("./render-run-report");
-const config_error_1 = require("./config-error");
-const write_findings_1 = require("./write-findings");
-const write_remarks_1 = require("./write-remarks");
-const format_1 = require("./format");
-const render_markdown_ansi_1 = require("./render-markdown-ansi");
-const pano_bdd_1 = require("@fyuld/pano-bdd");
-const pano_dm_1 = require("@fyuld/pano-dm");
+const typescript_1 = require("./languages/typescript");
+const collect_occurrences_1 = require("./collectors/collect-occurrences");
+const collect_findings_1 = require("./collectors/collect-findings");
+const run_principles_1 = require("./principles/run-principles");
+const render_remarks_1 = require("./principles/render-remarks");
+const principles_compile_1 = require("./cli/principles-compile");
+const principles_verify_1 = require("./cli/principles-verify");
+const render_run_report_1 = require("./cli/render-run-report");
+const config_error_1 = require("./cli/config-error");
+const write_findings_1 = require("./cli/write-findings");
+const write_remarks_1 = require("./cli/write-remarks");
+const format_1 = require("./cli/format");
+const render_markdown_ansi_1 = require("./cli/render-markdown-ansi");
+const bdd_1 = require("./bdd");
+const datamodel_1 = require("./datamodel");
 const ldm_1 = require("@fyuld/ldm");
-const safely_overwrite_file_1 = require("./safely-overwrite-file");
+const safely_overwrite_file_1 = require("./cli/safely-overwrite-file");
 process.on('uncaughtException', (error) => {
     console.error(error instanceof ldm_1.FyuldError ? error.toMdString() : error);
     process.exit(1);
@@ -144,7 +148,7 @@ const resolveFiles = (dirs, config, configDir) => {
 const runAnalyze = (files, config, configDir) => {
     const repoRoot = path.dirname(configDir);
     const occurrencesOutDir = path.join(configDir, OCCURRENCES_DIR);
-    const occurrenceBuckets = (0, pano_engine_1.collectOccurrences)(files, repoRoot);
+    const occurrenceBuckets = (0, collect_occurrences_1.collectOccurrences)(files, repoRoot);
     for (const bucket of occurrenceBuckets) {
         (0, write_findings_1.writeFindings)(bucket.occurrences, config.assessmentFormats, occurrencesOutDir, bucket.file);
     }
@@ -152,7 +156,7 @@ const runAnalyze = (files, config, configDir) => {
 };
 const runAssess = (occurrenceBuckets, config, configDir) => {
     const findingsOutDir = path.join(configDir, FINDINGS_DIR);
-    const findingBuckets = (0, pano_engine_1.collectFindings)(occurrenceBuckets);
+    const findingBuckets = (0, collect_findings_1.collectFindings)(occurrenceBuckets);
     for (const bucket of findingBuckets) {
         (0, write_findings_1.writeFindings)(bucket.findings, config.assessmentFormats, findingsOutDir, bucket.file);
     }
@@ -174,12 +178,12 @@ const evaluatePrinciples = (directories, config, configDir) => {
     }
     const compiledFiles = fs
         .readdirSync(compiledDir)
-        .filter((file) => file.endsWith(pano_dm_1.FileExtension.Json));
+        .filter((file) => file.endsWith(datamodel_1.FileExtension.Json));
     const principles = compiledFiles.map((file) => JSON.parse(fs.readFileSync(path.join(compiledDir, file), ldm_1.FileFormat.Utf8)));
-    const verdicts = (0, pano_engine_1.runPrinciples)(principles, doc).map((verdict, index) => ({
+    const verdicts = (0, run_principles_1.runPrinciples)(principles, doc).map((verdict, index) => ({
         ...verdict,
-        mdFile: path.relative(repoRoot, path.join(principlesDir, path.basename(compiledFiles[index], pano_dm_1.FileExtension.Json) +
-            pano_dm_1.FileExtension.Md)),
+        mdFile: path.relative(repoRoot, path.join(principlesDir, path.basename(compiledFiles[index], datamodel_1.FileExtension.Json) +
+            datamodel_1.FileExtension.Md)),
     }));
     let remarkId = 0;
     for (const verdict of verdicts) {
@@ -255,9 +259,9 @@ else if (subcommand === 'assess') {
         if (!file.endsWith('.ts'))
             continue;
         const source = fs.readFileSync(file, ldm_1.FileFormat.Utf8);
-        const sourceFile = (0, pano_engine_1.parseTypeScript)(source, file);
-        totalLoC += (0, pano_engine_1.countCodeLines)(sourceFile);
-        totalComments += (0, pano_engine_1.getAllComments)(sourceFile).length;
+        const sourceFile = (0, typescript_1.parseTypeScript)(source, file);
+        totalLoC += (0, typescript_1.countCodeLines)(sourceFile);
+        totalComments += (0, typescript_1.getAllComments)(sourceFile).length;
     }
     const occurrenceBuckets = runAnalyze(files, config, configDir);
     const buckets = runAssess(occurrenceBuckets, config, configDir);
@@ -292,7 +296,7 @@ else if (isGenerateSubcommand) {
                 fixturesSegments[fixturesSegments.length - 1] = fixturesSegments[fixturesSegments.length - 1].replace(/\.feature$/, '');
                 const fixturesDir = fixturesSegments.join(path.sep);
                 const content = fs.readFileSync(f, ldm_1.FileFormat.Utf8);
-                const generated = (0, pano_bdd_1.generateBddStepsForUx)(content);
+                const generated = (0, bdd_1.generateBddStepsForUx)(content);
                 const result = await (0, safely_overwrite_file_1.safelyOverwriteFile)(stepsPath, generated);
                 fs.mkdirSync(fixturesDir, { recursive: true });
                 console.log(`${result}: ${stepsPath}`);
@@ -366,7 +370,7 @@ else if (subcommand === 'run') {
     const config = loadConfig(configPath);
     const verdicts = evaluatePrinciples(directories, config, configDir);
     const markdown = (0, render_run_report_1.renderRunReport)(verdicts);
-    (0, write_remarks_1.writeRemarks)((0, pano_engine_1.remarksOf)(verdicts), path.join(configDir, REMARKS_DIR), markdown);
+    (0, write_remarks_1.writeRemarks)((0, render_remarks_1.remarksOf)(verdicts), path.join(configDir, REMARKS_DIR), markdown);
     (0, render_markdown_ansi_1.renderMarkdownAsAnsi)(markdown);
 }
 else if (subcommand === 'taskify') {

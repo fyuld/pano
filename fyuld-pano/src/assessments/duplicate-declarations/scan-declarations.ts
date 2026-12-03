@@ -12,6 +12,9 @@ type DeclarationKind =
   | 'class'
   | 'type'
   | 'interface'
+  | 'enum'
+
+export const CLASS_DECLARATION_KIND: DeclarationKind = 'class'
 
 const lineOf = (node: ts.Node, sourceFile: ts.SourceFile): number =>
   sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1
@@ -22,6 +25,12 @@ const codeAt = (line: number, lines: string[]): string =>
 const isAnonymousDeclaration = (
   declaration: ts.FunctionDeclaration | ts.ClassDeclaration
 ): boolean => declaration.name === undefined
+
+const isExported = (statement: ts.Statement): boolean =>
+  ts.canHaveModifiers(statement) &&
+  (ts.getModifiers(statement) ?? []).some(
+    (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword
+  )
 
 export const scanDeclarations = (files: string[]): ScannedRow[] => {
   const occurrences: ScannedRow[] = []
@@ -45,12 +54,20 @@ export const scanDeclarations = (files: string[]): ScannedRow[] => {
     const sourceFile = parseTypeScript(source, file)
     const lines = source.split('\n')
 
-    const push = (name: string, kind: DeclarationKind, node: ts.Node): void => {
-      const line = lineOf(node, sourceFile)
-      occurrences.push({ name, kind, file, line, code: codeAt(line, lines) })
-    }
-
     for (const declaration of sourceFile.statements) {
+      const exported = isExported(declaration)
+      const push = (name: string, kind: DeclarationKind, node: ts.Node): void => {
+        const line = lineOf(node, sourceFile)
+        occurrences.push({
+          name,
+          kind,
+          exported,
+          file,
+          line,
+          code: codeAt(line, lines),
+        })
+      }
+
       const isNamedFunctionDeclaration =
         ts.isFunctionDeclaration(declaration) &&
         !isAnonymousDeclaration(declaration)
@@ -68,11 +85,13 @@ export const scanDeclarations = (files: string[]): ScannedRow[] => {
       } else if (isNamedFunctionDeclaration) {
         push(declaration.name!.text, 'function', declaration)
       } else if (isNamedClassDeclaration) {
-        push(declaration.name!.text, 'class', declaration)
+        push(declaration.name!.text, CLASS_DECLARATION_KIND, declaration)
       } else if (ts.isTypeAliasDeclaration(declaration)) {
         push(declaration.name.text, 'type', declaration)
       } else if (ts.isInterfaceDeclaration(declaration)) {
         push(declaration.name.text, 'interface', declaration)
+      } else if (ts.isEnumDeclaration(declaration)) {
+        push(declaration.name.text, 'enum', declaration)
       }
     }
   }

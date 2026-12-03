@@ -17,17 +17,6 @@
     "language": "typescript"
   },
   {
-    "label": "DeclaredError",
-    "file": "fyuld-pano/src/assessments/errors/error-declarations.ts",
-    "line": 5,
-    "reasons": [
-      "error-postfix"
-    ],
-    "inheritancePath": [],
-    "package": "fyuld-pano",
-    "language": "typescript"
-  },
-  {
     "label": "ConfigError",
     "file": "fyuld-pano/src/cli/config-error.ts",
     "line": 3,

@@ -2,8 +2,9 @@
   {
     "name": "lineOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 21,
+    "line": 18,
     "code": "const lineOf = (ast: ts.SourceFile, node: ts.Node): number =>",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -11,8 +12,9 @@
   {
     "name": "baseNameOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 24,
+    "line": 21,
     "code": "const baseNameOf = (expression: ts.Expression): string | undefined => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -20,8 +22,9 @@
   {
     "name": "extendsNameOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 30,
+    "line": 27,
     "code": "const extendsNameOf = (node: ts.ClassDeclaration): string | undefined => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -29,8 +32,9 @@
   {
     "name": "accessorOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 38,
+    "line": 35,
     "code": "const accessorOf = (node: ts.ClassDeclaration): ClassConstructorAccessor => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -38,8 +42,9 @@
   {
     "name": "categoryOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 47,
+    "line": 44,
     "code": "const categoryOf = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -47,8 +52,9 @@
   {
     "name": "collectClassConstructors",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 62,
+    "line": 59,
     "code": "export const collectClassConstructors = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -56,6 +62,7 @@
   {
     "name": "findComplexConditionalExpressions",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/conditional-expressions/find-complex-conditional-expressions.ts",
     "line": 3,
     "code": "export const findComplexConditionalExpressions = (",
@@ -65,8 +72,9 @@
   {
     "name": "isLogicalBinaryExpression",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 7,
+    "line": 8,
     "code": "const isLogicalBinaryExpression = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -74,8 +82,9 @@
   {
     "name": "countTerms",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 14,
+    "line": 15,
     "code": "const countTerms = (node: ts.Expression): number => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -83,15 +92,197 @@
   {
     "name": "scanConditionalExpressions",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 24,
+    "line": 25,
     "code": "export const scanConditionalExpressions = (files: string[]): ScannedRow[] => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "ANONYMOUS_FUNCTION",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 7,
+    "code": "const ANONYMOUS_FUNCTION = 'anonymous'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "CONSTRUCTOR_NAME",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 8,
+    "code": "const CONSTRUCTOR_NAME = 'constructor'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "ownerNameOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 10,
+    "code": "const ownerNameOf = (fn: ts.SignatureDeclaration): string | undefined => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "qualify",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 19,
+    "code": "const qualify = (owner: string | undefined, name: string): string =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "functionNameOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 22,
+    "code": "const functionNameOf = (fn: ts.SignatureDeclaration): string => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "scanDefaultParameters",
+    "kind": "constant",
+    "exported": true,
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 38,
+    "code": "export const scanDefaultParameters = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "NULLISH_TEXTS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 11,
+    "code": "const NULLISH_TEXTS = new Set(['undefined', 'null', 'void 0'])",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "LOGICAL_OPERATORS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 13,
+    "code": "const LOGICAL_OPERATORS = new Set<ts.SyntaxKind>([",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "EQUALITY_OPERATORS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 19,
+    "code": "const EQUALITY_OPERATORS = new Set<ts.SyntaxKind>([",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "INEQUALITY_OPERATORS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 24,
+    "code": "const INEQUALITY_OPERATORS = new Set<ts.SyntaxKind>([",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "unwrap",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 33,
+    "code": "const unwrap = (node: ts.Expression): ts.Expression =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "isLogicalNot",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 36,
+    "code": "const isLogicalNot = (node: ts.Expression): node is ts.PrefixUnaryExpression =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "isLogicalBinary",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 40,
+    "code": "const isLogicalBinary = (node: ts.Node): node is ts.BinaryExpression =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "isConditionSlot",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 43,
+    "code": "const isConditionSlot = (node: ts.Expression): boolean => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "testedValueOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 58,
+    "code": "const testedValueOf = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "ternaryFallbackOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 83,
+    "code": "const ternaryFallbackOf = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "binaryOperatorOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 97,
+    "code": "const binaryOperatorOf = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "scanFallbackExpressions",
+    "kind": "constant",
+    "exported": true,
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 107,
+    "code": "export const scanFallbackExpressions = (",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "findDuplicateDeclarations",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/duplicate-declarations/find-duplicate-declarations.ts",
     "line": 3,
     "code": "export const findDuplicateDeclarations = (",
@@ -99,10 +290,21 @@
     "language": "typescript"
   },
   {
+    "name": "CLASS_DECLARATION_KIND",
+    "kind": "constant",
+    "exported": true,
+    "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
+    "line": 17,
+    "code": "export const CLASS_DECLARATION_KIND: DeclarationKind = 'class'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
     "name": "lineOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 16,
+    "line": 19,
     "code": "const lineOf = (node: ts.Node, sourceFile: ts.SourceFile): number =>",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -110,8 +312,9 @@
   {
     "name": "codeAt",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 19,
+    "line": 22,
     "code": "const codeAt = (line: number, lines: string[]): string =>",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -119,17 +322,29 @@
   {
     "name": "isAnonymousDeclaration",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 22,
+    "line": 25,
     "code": "const isAnonymousDeclaration = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "isExported",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
+    "line": 29,
+    "code": "const isExported = (statement: ts.Statement): boolean =>",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "scanDeclarations",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 26,
+    "line": 35,
     "code": "export const scanDeclarations = (files: string[]): ScannedRow[] => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -137,6 +352,7 @@
   {
     "name": "aggregateErrors",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/errors/aggregateErrors.ts",
     "line": 3,
     "code": "export const aggregateErrors = (files: string[]) =>",
@@ -146,6 +362,7 @@
   {
     "name": "aggregateThrows",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/errors/aggregateThrows.ts",
     "line": 3,
     "code": "export const aggregateThrows = (files: string[]) =>",
@@ -155,15 +372,17 @@
   {
     "name": "nameLooksLikeError",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/errors/error-declarations.ts",
     "line": 12,
-    "code": "const nameLooksLikeError = (name: string): boolean => name.endsWith(\"Error\");",
+    "code": "const nameLooksLikeError = (name: string): boolean => name.endsWith('Error')",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "lineOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/errors/error-declarations.ts",
     "line": 14,
     "code": "const lineOf = (sourceFile: ts.SourceFile, node: ts.Node): number =>",
@@ -173,6 +392,7 @@
   {
     "name": "aggregateErrorDeclarations",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/errors/error-declarations.ts",
     "line": 17,
     "code": "export const aggregateErrorDeclarations = (",
@@ -182,6 +402,7 @@
   {
     "name": "PRIMITIVE_MASK",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 27,
     "code": "const PRIMITIVE_MASK =",
@@ -191,6 +412,7 @@
   {
     "name": "lineOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 37,
     "code": "const lineOf = (sourceFile: ts.SourceFile, node: ts.Node): number =>",
@@ -200,6 +422,7 @@
   {
     "name": "instantiationOf",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 40,
     "code": "const instantiationOf = (",
@@ -209,6 +432,7 @@
   {
     "name": "collectErrorEntries",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 48,
     "code": "export const collectErrorEntries = (files: string[]): ErrorEntry[] => {",
@@ -218,6 +442,7 @@
   {
     "name": "scanFixtureFiles",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/fixture-files/scan-fixture-files.ts",
     "line": 4,
     "code": "export const scanFixtureFiles = (files: string[]): ScannedRow[] => {",
@@ -227,6 +452,7 @@
   {
     "name": "hasExportModifier",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/index-files/scan-index-files.ts",
     "line": 9,
     "code": "const hasExportModifier = (stmt: ts.Statement): boolean => {",
@@ -236,6 +462,7 @@
   {
     "name": "isDefinition",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/index-files/scan-index-files.ts",
     "line": 14,
     "code": "const isDefinition = (stmt: ts.Statement): boolean =>",
@@ -245,6 +472,7 @@
   {
     "name": "countStatements",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/index-files/scan-index-files.ts",
     "line": 22,
     "code": "const countStatements = (",
@@ -254,6 +482,7 @@
   {
     "name": "scanIndexFiles",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/index-files/scan-index-files.ts",
     "line": 43,
     "code": "export const scanIndexFiles = (files: string[]): ScannedRow[] => {",
@@ -261,8 +490,149 @@
     "language": "typescript"
   },
   {
+    "name": "KEBAB_CASE",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 13,
+    "code": "const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "PASCAL_CASE",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 14,
+    "code": "const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "UNNAMED_EXPORT_KINDS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 16,
+    "code": "const UNNAMED_EXPORT_KINDS = new Set<ExportKind>([",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "DEFAULT_EXPORT_KINDS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 22,
+    "code": "const DEFAULT_EXPORT_KINDS = new Set<ExportKind>(['default', 'assignment'])",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "CLASS_OR_INTERFACE_KINDS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 24,
+    "code": "const CLASS_OR_INTERFACE_KINDS = new Set<ExportKind>(['class', 'interface'])",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "hasModifier",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 28,
+    "code": "const hasModifier = (statement: ts.Statement, kind: ts.SyntaxKind): boolean =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "identifierText",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 32,
+    "code": "const identifierText = (name: ts.Node | undefined): string => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "declarationNameOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 37,
+    "code": "const declarationNameOf = (statement: ts.Statement): string =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "declarationKindOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 40,
+    "code": "const declarationKindOf = (statement: ts.Statement): ExportKind | undefined => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "variableExportsOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 49,
+    "code": "const variableExportsOf = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "reExportsOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 64,
+    "code": "const reExportsOf = (",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "exportsOf",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 87,
+    "code": "const exportsOf = (statement: ts.Statement, lineOf: LineOf): ModuleExport[] => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "toRow",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 116,
+    "code": "const toRow = (file: string, exports: ModuleExport[]): ModuleExports => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "scanModuleExports",
+    "kind": "constant",
+    "exported": true,
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 139,
+    "code": "export const scanModuleExports = (files: string[]): ModuleExports[] => {",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
     "name": "findDuplicateStringLiterals",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/string-literals/find-duplicate-string-literals.ts",
     "line": 3,
     "code": "export const findDuplicateStringLiterals = (",
@@ -272,6 +642,7 @@
   {
     "name": "TEST_AND_BDD_FUNCTIONS",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 8,
     "code": "const TEST_AND_BDD_FUNCTIONS = new Set([",
@@ -281,6 +652,7 @@
   {
     "name": "UTILITARY_PREDEFINED_EXCEPTIONS",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 17,
     "code": "const UTILITARY_PREDEFINED_EXCEPTIONS = new Set(['\\n', '\\\\n', ''])",
@@ -290,6 +662,7 @@
   {
     "name": "isLiteral",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 19,
     "code": "const isLiteral = (node: ts.Node): node is ts.StringLiteral =>",
@@ -299,6 +672,7 @@
   {
     "name": "isTestOrBddFunction",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 22,
     "code": "const isTestOrBddFunction = (name: string): boolean => {",
@@ -308,6 +682,7 @@
   {
     "name": "isPredefinedException",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 30,
     "code": "const isPredefinedException = (value: string): boolean =>",
@@ -317,6 +692,7 @@
   {
     "name": "isDuplicableStringLiteral",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 33,
     "code": "const isDuplicableStringLiteral = (node: ts.Node): node is ts.StringLiteral =>",
@@ -326,6 +702,7 @@
   {
     "name": "isDuplicableNamedDeclaration",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 36,
     "code": "const isDuplicableNamedDeclaration = (",
@@ -335,6 +712,7 @@
   {
     "name": "literalValue",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 47,
     "code": "const literalValue = (node: ts.StringLiteral): string => `'${node.text}'`",
@@ -344,6 +722,7 @@
   {
     "name": "scanStringLiterals",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/assessments/string-literals/scan-string-literals.ts",
     "line": 49,
     "code": "export const scanStringLiterals = (files: string[]): ScannedRow[] => {",
@@ -353,6 +732,7 @@
   {
     "name": "principleSchema",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/compile-principle.ts",
     "line": 7,
     "code": "const principleSchema = JSON.parse(",
@@ -362,6 +742,7 @@
   {
     "name": "compilePrinciple",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/compile-principle.ts",
     "line": 14,
     "code": "export const compilePrinciple = (md: string): Principle =>",
@@ -371,6 +752,7 @@
   {
     "name": "setPretty",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/format.ts",
     "line": 3,
     "code": "export const setPretty = (b: boolean): void => {",
@@ -380,6 +762,7 @@
   {
     "name": "styled",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/format.ts",
     "line": 7,
     "code": "export const styled = (codes: string, text: string): string =>",
@@ -389,6 +772,7 @@
   {
     "name": "SuperDuper",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/format.ts",
     "line": 10,
     "code": "export const SuperDuper = 1",
@@ -396,17 +780,9 @@
     "language": "typescript"
   },
   {
-    "name": "principlesCompile",
-    "kind": "constant",
-    "file": "fyuld-pano/src/cli/principles-compile.ts",
-    "line": 12,
-    "code": "export const principlesCompile = (",
-    "package": "fyuld-pano",
-    "language": "typescript"
-  },
-  {
     "name": "principlesVerify",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/principles-verify.ts",
     "line": 13,
     "code": "export const principlesVerify = (",
@@ -416,6 +792,7 @@
   {
     "name": "NOIR_ON_COTTON",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-markdown-ansi.ts",
     "line": 3,
     "code": "const NOIR_ON_COTTON = '30;48;2;245;245;240' // black text, cotton background",
@@ -425,6 +802,7 @@
   {
     "name": "HEADING_STYLES",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-markdown-ansi.ts",
     "line": 5,
     "code": "const HEADING_STYLES: Record<number, string> = {",
@@ -434,6 +812,7 @@
   {
     "name": "headingToAnsi",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-markdown-ansi.ts",
     "line": 11,
     "code": "const headingToAnsi = (line: string): string | undefined => {",
@@ -443,6 +822,7 @@
   {
     "name": "renderMarkdownAsAnsi",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/render-markdown-ansi.ts",
     "line": 18,
     "code": "export const renderMarkdownAsAnsi = (md: string): void => {",
@@ -452,6 +832,7 @@
   {
     "name": "PRINCIPLE_REPORT_SCHEMA",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 6,
     "code": "const PRINCIPLE_REPORT_SCHEMA: MdSchema = {",
@@ -461,6 +842,7 @@
   {
     "name": "PRINCIPLE_TASK_SCHEMA",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 12,
     "code": "const PRINCIPLE_TASK_SCHEMA: MdSchema = {",
@@ -470,6 +852,7 @@
   {
     "name": "SCORES_SCHEMA",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 24,
     "code": "const SCORES_SCHEMA: MdSchema = {",
@@ -479,6 +862,7 @@
   {
     "name": "remarkLine",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 33,
     "code": "const remarkLine = (remark: ViolationRow): string => {",
@@ -488,6 +872,7 @@
   {
     "name": "renderPrinciple",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 45,
     "code": "const renderPrinciple = (",
@@ -497,6 +882,7 @@
   {
     "name": "renderScores",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 88,
     "code": "const renderScores = (",
@@ -506,6 +892,7 @@
   {
     "name": "renderRunReport",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/render-run-report.ts",
     "line": 108,
     "code": "export const renderRunReport = (",
@@ -515,6 +902,7 @@
   {
     "name": "writeFindings",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/write-findings.ts",
     "line": 8,
     "code": "export const writeFindings = (",
@@ -524,6 +912,7 @@
   {
     "name": "writeRemarks",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/cli/write-remarks.ts",
     "line": 6,
     "code": "export const writeRemarks = (",
@@ -533,6 +922,7 @@
   {
     "name": "FINDING_SPECS",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/collectors/collect-findings.ts",
     "line": 15,
     "code": "const FINDING_SPECS: FindingSpec[] = [",
@@ -542,6 +932,7 @@
   {
     "name": "collectFindings",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/collectors/collect-findings.ts",
     "line": 30,
     "code": "export const collectFindings = (",
@@ -551,8 +942,9 @@
   {
     "name": "LANGUAGE_BY_EXT",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 21,
+    "line": 29,
     "code": "const LANGUAGE_BY_EXT: Record<string, string> = {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -560,17 +952,29 @@
   {
     "name": "enrich",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 28,
+    "line": 36,
     "code": "const enrich = (rows: ScannedRow[], repoRoot: string): Occurrence[] =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "name": "TYPE_DECLARATION_KINDS",
+    "kind": "constant",
+    "exported": false,
+    "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
+    "line": 53,
+    "code": "const TYPE_DECLARATION_KINDS = [",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "DECLARATION_BUCKETS",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 45,
+    "line": 60,
     "code": "const DECLARATION_BUCKETS = [",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -578,8 +982,9 @@
   {
     "name": "collectOccurrences",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 54,
+    "line": 69,
     "code": "export const collectOccurrences = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -587,6 +992,7 @@
   {
     "name": "NotApplicable",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/datamodel/entities/common.ts",
     "line": 1,
     "code": "export const NotApplicable = 'not-applicable'",
@@ -594,17 +1000,29 @@
     "language": "typescript"
   },
   {
+    "name": "TERNARY",
+    "kind": "constant",
+    "exported": true,
+    "file": "fyuld-pano/src/datamodel/entities/fallback-expression.ts",
+    "line": 1,
+    "code": "export const TERNARY = 'ternary'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
     "name": "createErrorUrn",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/datamodel/errors/urns.ts",
     "line": 7,
-    "code": "export const createErrorUrn = (",
+    "code": "export const createErrorUrn = (prefix: ErrorUriPrefix, body: string): Uri => {",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "parseFeature",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/gherkin/parser.ts",
     "line": 4,
     "code": "export const parseFeature = (source: string): GherkinDocument => {",
@@ -614,6 +1032,7 @@
   {
     "name": "parseTerraformDeclarations",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/terraform/parser.ts",
     "line": 15,
     "code": "export const parseTerraformDeclarations = (",
@@ -623,6 +1042,7 @@
   {
     "name": "parseTerraformStringLiterals",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/terraform/parser.ts",
     "line": 64,
     "code": "export const parseTerraformStringLiterals = (",
@@ -632,17 +1052,19 @@
   {
     "name": "fromRange",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/languages/typescript/comments.ts",
     "line": 11,
-    "code": "const fromRange = (range: ts.CommentRange, sourceText: string): Comment => ({",
+    "code": "const fromRange = (",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "getLeadingComments",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/typescript/comments.ts",
-    "line": 22,
+    "line": 25,
     "code": "export const getLeadingComments = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -650,8 +1072,9 @@
   {
     "name": "getTrailingComments",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/typescript/comments.ts",
-    "line": 30,
+    "line": 33,
     "code": "export const getTrailingComments = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -659,15 +1082,17 @@
   {
     "name": "getAllComments",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/typescript/comments.ts",
-    "line": 38,
-    "code": "export const getAllComments = (sourceFile: ts.SourceFile): Comment[] => {",
+    "line": 41,
+    "code": "export const getAllComments = (",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
     "name": "inferScriptKind",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/languages/typescript/parser.ts",
     "line": 3,
     "code": "const inferScriptKind = (fileName: string): ts.ScriptKind => {",
@@ -677,6 +1102,7 @@
   {
     "name": "parseTypeScript",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/typescript/parser.ts",
     "line": 10,
     "code": "export const parseTypeScript = (",
@@ -686,6 +1112,7 @@
   {
     "name": "getSyntacticErrors",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/typescript/parser.ts",
     "line": 22,
     "code": "export const getSyntacticErrors = (",
@@ -695,6 +1122,7 @@
   {
     "name": "countCodeLines",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/languages/typescript/parser.ts",
     "line": 28,
     "code": "export const countCodeLines = (sourceFile: ts.SourceFile): number => {",
@@ -704,6 +1132,7 @@
   {
     "name": "SuperDuper",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/pano.ts",
     "line": 35,
     "code": "export const SuperDuper = 2",
@@ -713,6 +1142,7 @@
   {
     "name": "SKIP_DIRS",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 37,
     "code": "const SKIP_DIRS = new Set(['node_modules', 'dist', '.terraform'])",
@@ -722,6 +1152,7 @@
   {
     "name": "SOURCE_EXTENSIONS",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 38,
     "code": "const SOURCE_EXTENSIONS = new Set(['.ts'])",
@@ -731,6 +1162,7 @@
   {
     "name": "CONFIG_FILENAME",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 39,
     "code": "const CONFIG_FILENAME = '.pano/pano.config.json'",
@@ -740,6 +1172,7 @@
   {
     "name": "METRICS_DIR",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 40,
     "code": "const METRICS_DIR = '.metrics'",
@@ -749,6 +1182,7 @@
   {
     "name": "OCCURRENCES_DIR",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 41,
     "code": "const OCCURRENCES_DIR = path.join(METRICS_DIR, '.occurences')",
@@ -758,6 +1192,7 @@
   {
     "name": "FINDINGS_DIR",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 42,
     "code": "const FINDINGS_DIR = path.join(METRICS_DIR, '.findings')",
@@ -767,6 +1202,7 @@
   {
     "name": "REMARKS_DIR",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 43,
     "code": "const REMARKS_DIR = path.join(METRICS_DIR, '.remarks')",
@@ -776,6 +1212,7 @@
   {
     "name": "TASKS_DIR",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 44,
     "code": "const TASKS_DIR = '.tasks'",
@@ -785,6 +1222,7 @@
   {
     "name": "DefaultSpecsDirectory",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 45,
     "code": "const DefaultSpecsDirectory = 'specs'",
@@ -794,6 +1232,7 @@
   {
     "name": "DefaultBddFeaturesDirectory",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 46,
     "code": "const DefaultBddFeaturesDirectory = 'features'",
@@ -803,6 +1242,7 @@
   {
     "name": "DefaultStoriesDirectory",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 47,
     "code": "const DefaultStoriesDirectory = 'stories'",
@@ -812,6 +1252,7 @@
   {
     "name": "DefaultBddFeatureExtension",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 48,
     "code": "const DefaultBddFeatureExtension = '.feature'",
@@ -821,6 +1262,7 @@
   {
     "name": "DefaultPrinciplesDirectory",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
     "line": 49,
     "code": "const DefaultPrinciplesDirectory = 'principles'",
@@ -828,19 +1270,11 @@
     "language": "typescript"
   },
   {
-    "name": "DefaultCompiledPrinciplesDirectory",
-    "kind": "constant",
-    "file": "fyuld-pano/src/pano.ts",
-    "line": 50,
-    "code": "const DefaultCompiledPrinciplesDirectory = '.compiled-principles'",
-    "package": "fyuld-pano",
-    "language": "typescript"
-  },
-  {
     "name": "expandGlob",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 52,
+    "line": 51,
     "code": "const expandGlob = (pattern: string, baseDir: string): string[] => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -848,8 +1282,9 @@
   {
     "name": "walkSourceFiles",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 83,
+    "line": 82,
     "code": "const walkSourceFiles = (dir: string, acc: string[] = []): string[] => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -857,8 +1292,9 @@
   {
     "name": "findConfig",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 98,
+    "line": 97,
     "code": "const findConfig = (startDir: string): string => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -866,8 +1302,9 @@
   {
     "name": "loadConfig",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 111,
+    "line": 110,
     "code": "const loadConfig = (configPath: string): PanOpticumConfig =>",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -875,8 +1312,9 @@
   {
     "name": "resolveFiles",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 114,
+    "line": 113,
     "code": "const resolveFiles = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -884,8 +1322,9 @@
   {
     "name": "runAnalyze",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 131,
+    "line": 130,
     "code": "const runAnalyze = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -893,8 +1332,9 @@
   {
     "name": "runAssess",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 151,
+    "line": 150,
     "code": "const runAssess = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -902,8 +1342,9 @@
   {
     "name": "evaluatePrinciples",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 170,
+    "line": 169,
     "code": "const evaluatePrinciples = (",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -911,8 +1352,9 @@
   {
     "name": "printHelp",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 239,
+    "line": 219,
     "code": "const printHelp = (): void => {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -920,8 +1362,9 @@
   {
     "name": "rawArgs",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 257,
+    "line": 236,
     "code": "const rawArgs = process.argv.slice(2)",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -929,8 +1372,9 @@
   {
     "name": "positional",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 259,
+    "line": 238,
     "code": "const positional: string[] = []",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -938,8 +1382,9 @@
   {
     "name": "isGenerateSubcommand",
     "kind": "constant",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 272,
+    "line": 251,
     "code": "const isGenerateSubcommand = subcommand === 'generate' || subcommand === 'gen'",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -947,6 +1392,7 @@
   {
     "name": "evaluateConstraint",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/principles/evaluate-constraint.ts",
     "line": 3,
     "code": "export const evaluateConstraint = (",
@@ -954,8 +1400,19 @@
     "language": "typescript"
   },
   {
+    "name": "loadPrinciples",
+    "kind": "constant",
+    "exported": true,
+    "file": "fyuld-pano/src/principles/load-principles.ts",
+    "line": 12,
+    "code": "export const loadPrinciples = (principlesDir: string): LoadedPrinciple[] =>",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
     "name": "remarksOf",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/principles/render-remarks.ts",
     "line": 4,
     "code": "export const remarksOf = (verdicts: PrincipleVerdict[]): Remark[] =>",
@@ -965,6 +1422,7 @@
   {
     "name": "runPrinciples",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/principles/run-principles.ts",
     "line": 11,
     "code": "export const runPrinciples = (",
@@ -974,6 +1432,7 @@
   {
     "name": "renderCsv",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/render/render-csv.ts",
     "line": 4,
     "code": "export const renderCsv = (rows: Finding[]): string => {",
@@ -983,6 +1442,7 @@
   {
     "name": "cell",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/render/render-helpers.ts",
     "line": 4,
     "code": "export const cell = (value: unknown): string => {",
@@ -992,6 +1452,7 @@
   {
     "name": "columns",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/render/render-helpers.ts",
     "line": 10,
     "code": "export const columns = (rows: Finding[]): string[] => {",
@@ -1001,6 +1462,7 @@
   {
     "name": "renderJson",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/render/render-json.ts",
     "line": 3,
     "code": "export const renderJson = (rows: Finding[]): string =>",
@@ -1010,6 +1472,7 @@
   {
     "name": "renderMd",
     "kind": "constant",
+    "exported": true,
     "file": "fyuld-pano/src/render/render-md.ts",
     "line": 4,
     "code": "export const renderMd = (rows: Finding[]): string => {",

@@ -4,9 +4,6 @@ export enum ErrorUriPrefix {
   PanoDependency = 'urn:fyuld:pano:dep:',
 }
 
-export const createErrorUrn = (
-  prefix: ErrorUriPrefix,
-  body: string
-): Uri => {
+export const createErrorUrn = (prefix: ErrorUriPrefix, body: string): Uri => {
   return `${prefix}:${body}` as Uri
 }

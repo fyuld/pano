@@ -10,6 +10,16 @@
     "language": "typescript"
   },
   {
+    "file": "fyuld-pano/src/assessments/defaults/index.ts",
+    "line": "not-applicable",
+    "imports": 0,
+    "reExports": 2,
+    "exports": 0,
+    "declarations": 0,
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
     "file": "fyuld-pano/src/assessments/duplicate-declarations/index.ts",
     "line": "not-applicable",
     "imports": 0,
@@ -41,6 +51,16 @@
   },
   {
     "file": "fyuld-pano/src/assessments/index-files/index.ts",
+    "line": "not-applicable",
+    "imports": 0,
+    "reExports": 1,
+    "exports": 0,
+    "declarations": 0,
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "file": "fyuld-pano/src/assessments/module-exports/index.ts",
     "line": "not-applicable",
     "imports": 0,
     "reExports": 1,
@@ -83,7 +103,7 @@
     "file": "fyuld-pano/src/datamodel/entities/index.ts",
     "line": "not-applicable",
     "imports": 0,
-    "reExports": 6,
+    "reExports": 9,
     "exports": 0,
     "declarations": 0,
     "package": "fyuld-pano",

@@ -1,2 +1,2 @@
-name,kind,file,line,code,package,language
-Step,interface,fyuld-pano/src/bdd/generate-bdd-steps-for-ux.ts,3,interface Step {,fyuld-pano,typescript
+name,kind,exported,file,line,code,package,language
+Step,interface,false,fyuld-pano/src/bdd/generate-bdd-steps-for-ux.ts,3,interface Step {,fyuld-pano,typescript

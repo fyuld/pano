@@ -7,9 +7,17 @@ import { collectClassConstructors } from '../assessments/class-constructors/clas
 import { parseTypeScript } from '../languages/typescript'
 import { scanIndexFiles } from '../assessments/index-files'
 import { scanStringLiterals } from '../assessments/string-literals'
-import { scanDeclarations } from '../assessments/duplicate-declarations'
+import {
+  scanDeclarations,
+  CLASS_DECLARATION_KIND,
+} from '../assessments/duplicate-declarations'
 import { scanConditionalExpressions } from '../assessments/conditional-expressions'
 import { scanFixtureFiles } from '../assessments/fixture-files'
+import {
+  scanFallbackExpressions,
+  scanDefaultParameters,
+} from '../assessments/defaults'
+import { scanModuleExports } from '../assessments/module-exports'
 import { ScannedRow } from '../datamodel/entities/scanned-row'
 
 export type OccurrenceBucket = {
@@ -42,6 +50,13 @@ const enrich = (rows: ScannedRow[], repoRoot: string): Occurrence[] =>
     }
   })
 
+const TYPE_DECLARATION_KINDS = [
+  'type',
+  'interface',
+  'enum',
+  CLASS_DECLARATION_KIND,
+]
+
 const DECLARATION_BUCKETS = [
   { key: 'declaredTypes', file: 'declared-types', kind: 'type' },
   { key: 'declaredFunctions', file: 'declared-functions', kind: 'function' },
@@ -70,6 +85,34 @@ export const collectOccurrences = (
       repoRoot
     ),
   }))
+  const typeDeclarations = declarations.filter((d) =>
+    TYPE_DECLARATION_KINDS.includes(d.kind as string)
+  )
+  const exportedTypeDeclarations = typeDeclarations.filter(
+    (d) => d.exported === true
+  )
+  const typeDeclarationBuckets = [
+    {
+      key: 'typeDeclarations',
+      file: 'type-declarations',
+      occurrences: enrich(typeDeclarations, repoRoot),
+    },
+    {
+      key: 'exportedTypeDeclarations',
+      file: 'exported-type-declarations',
+      occurrences: enrich(exportedTypeDeclarations, repoRoot),
+    },
+    {
+      key: 'exportedTypeDeclarationsExceptClasses',
+      file: 'exported-type-declarations-except-classes',
+      occurrences: enrich(
+        exportedTypeDeclarations.filter(
+          (d) => d.kind !== CLASS_DECLARATION_KIND
+        ),
+        repoRoot
+      ),
+    },
+  ]
   return [
     {
       key: 'errorDeclarations',
@@ -106,6 +149,22 @@ export const collectOccurrences = (
       file: 'fixture-files',
       occurrences: enrich(scanFixtureFiles(files), repoRoot),
     },
+    {
+      key: 'fallbackExpressions',
+      file: 'fallback-expressions',
+      occurrences: enrich(scanFallbackExpressions(files), repoRoot),
+    },
+    {
+      key: 'defaultParameters',
+      file: 'default-parameters',
+      occurrences: enrich(scanDefaultParameters(files), repoRoot),
+    },
+    {
+      key: 'moduleExports',
+      file: 'module-exports',
+      occurrences: enrich(scanModuleExports(files), repoRoot),
+    },
     ...declarationBuckets,
+    ...typeDeclarationBuckets,
   ]
 }
