@@ -2,9 +2,9 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { defineFeature, loadFeature } from 'jest-cucumber';
-import { scanFallbackExpressions, scanDefaultParameters } from '../../src/assessments/defaults';
-import { collectOccurrences, OccurrenceBucket } from '../../src/collectors/collect-occurrences';
-import { FallbackExpression, DefaultParameterDeclaration } from '../../src/datamodel';
+import { scanFallbackExpressions, scanDefaultParameters } from '../../src/assessments/defaults/index.js';
+import { collectOccurrences, OccurrenceBucket } from '../../src/collectors/collect-occurrences.js';
+import { FallbackExpression, DefaultParameterDeclaration } from '../../src/datamodel/index.js';
 
 const feature = loadFeature('specs/features/defaults.feature');
 

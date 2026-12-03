@@ -1,6 +1,9 @@
 import * as path from 'path'
 import * as ts from 'typescript'
-import { aggregateErrorDeclarations, ErrorReason } from './error-declarations'
+import {
+  aggregateErrorDeclarations,
+  ErrorReason,
+} from './error-declarations.js'
 
 export type ErrorLocation = {
   file: string

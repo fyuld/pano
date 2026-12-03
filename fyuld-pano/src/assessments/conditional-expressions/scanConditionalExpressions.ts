@@ -1,9 +1,9 @@
 import * as fs from 'fs'
 import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
-import { parseTypeScript } from '../../languages/typescript'
-import { ScannedRow } from '../../datamodel/entities/scanned-row'
-import { TERNARY } from '../../datamodel'
+import { parseTypeScript } from '../../languages/typescript/index.js'
+import { ScannedRow } from '../../datamodel/entities/scanned-row.js'
+import { TERNARY } from '../../datamodel/index.js'
 
 const isLogicalBinaryExpression = (
   node: ts.Expression

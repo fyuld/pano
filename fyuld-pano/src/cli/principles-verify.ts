@@ -1,8 +1,8 @@
 import * as fs from 'fs'
 import * as path from 'path'
-import { compilePrinciple } from './compilePrinciple'
+import { compilePrinciple } from './compilePrinciple.js'
 import { FileFormat } from '@fyuld/ldm'
-import { FileExtension } from '../datamodel'
+import { FileExtension } from '../datamodel/index.js'
 
 export type PrincipleValidation = {
   file: string

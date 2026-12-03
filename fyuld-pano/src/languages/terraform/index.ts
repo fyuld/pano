@@ -1,5 +1,5 @@
 export {
   parseTerraformDeclarations,
   parseTerraformStringLiterals,
-} from './parser'
-export type { TerraformDeclaration, TerraformStringLiteral } from './parser'
+} from './parser.js'
+export type { TerraformDeclaration, TerraformStringLiteral } from './parser.js'

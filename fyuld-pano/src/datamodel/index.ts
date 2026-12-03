@@ -1,3 +1,2 @@
-export * from './config'
-export * from './entities'
-export * from './errors'
+export * from './config/index.js'
+export * from './entities/index.js'

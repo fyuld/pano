@@ -1,5 +1,5 @@
-import { NotApplicable } from './common'
-import { Occurrence } from './occurrence'
+import { NotApplicable } from './common.js'
+import { Occurrence } from './occurrence.js'
 
 export type Finding = {
   file: string | NotApplicable

@@ -3,9 +3,9 @@ import * as os from 'os';
 import * as path from 'path';
 import { defineFeature, loadFeature } from 'jest-cucumber';
 import { toPascalCasedTable } from '@fyuld/jest-cucumber-utils';
-import { scanDeclarations } from '../../src/assessments/duplicate-declarations';
-import { collectOccurrences, OccurrenceBucket } from '../../src/collectors/collect-occurrences';
-import { ScannedRow } from '../../src/datamodel/entities/scanned-row';
+import { scanDeclarations } from '../../src/assessments/duplicate-declarations/index.js';
+import { collectOccurrences, OccurrenceBucket } from '../../src/collectors/collect-occurrences.js';
+import { ScannedRow } from '../../src/datamodel/entities/scanned-row.js';
 
 const feature = loadFeature('specs/features/type-declarations.feature');
 

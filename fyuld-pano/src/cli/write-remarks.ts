@@ -1,7 +1,7 @@
 import * as fs from 'fs'
 import * as path from 'path'
-import { Remark } from '../datamodel'
-import { renderJson, renderCsv } from '../render'
+import { Remark } from '../datamodel/index.js'
+import { renderJson, renderCsv } from '../render/index.js'
 
 export const writeRemarks = (
   remarks: Remark[],

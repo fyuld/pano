@@ -1,4 +1,4 @@
-import { NotApplicable } from './common'
+import { NotApplicable } from './common.js'
 
 export type ScannedRow = {
   file: string

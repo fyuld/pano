@@ -1,1 +1,1 @@
-export { PanOpticumConfig, ObservedDirectories } from './PanOpticumConfig'
+export type { PanOpticumConfig, ObservedDirectories } from './PanOpticumConfig.js'

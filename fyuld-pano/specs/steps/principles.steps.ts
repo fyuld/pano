@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { defineFeature, loadFeature } from 'jest-cucumber';
-import { loadPrinciples, LoadedPrinciple } from '../../src/principles/load-principles';
+import { loadPrinciples, LoadedPrinciple } from '../../src/principles/load-principles.js';
 
 const feature = loadFeature('specs/features/principles.feature');
 

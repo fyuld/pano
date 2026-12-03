@@ -1,7 +1,7 @@
-import { Finding, BehaviorScanner } from '../datamodel'
-import { OccurrenceBucket } from './collect-occurrences'
-import { findDuplicateStringLiterals } from '../assessments/string-literals'
-import { findComplexConditionalExpressions } from '../assessments/conditional-expressions'
+import { Finding, BehaviorScanner } from '../datamodel/index.js'
+import { OccurrenceBucket } from './collect-occurrences.js'
+import { findDuplicateStringLiterals } from '../assessments/string-literals/index.js'
+import { findComplexConditionalExpressions } from '../assessments/conditional-expressions/index.js'
 
 export type FindingBucket = { key: string; file: string; findings: Finding[] }
 

@@ -1,6 +1,6 @@
-import { evaluateConstraint } from './evaluate-constraint'
-import { Principle } from '../datamodel'
-import { ViolationRow } from './violation-to-be-renamed-to-remark'
+import { evaluateConstraint } from './evaluate-constraint.js'
+import { Principle } from '../datamodel/index.js'
+import { ViolationRow } from './violation-to-be-renamed-to-remark.js'
 
 export type PrincipleVerdict = {
   principle: Principle

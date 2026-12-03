@@ -1,9 +1,9 @@
 import * as fs from 'fs'
 import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
-import { ScannedRow } from '../../datamodel/entities/scanned-row'
-import { parseTypeScript } from '../../languages/typescript'
-import { parseTerraformDeclarations } from '../../languages/terraform'
+import { ScannedRow } from '../../datamodel/entities/scanned-row.js'
+import { parseTypeScript } from '../../languages/typescript/index.js'
+import { parseTerraformDeclarations } from '../../languages/terraform/index.js'
 
 type DeclarationKind =
   'constant' | 'variable' | 'function' | 'class' | 'type' | 'interface' | 'enum'

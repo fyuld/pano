@@ -1,9 +1,9 @@
 import * as fs from 'fs'
 import * as ts from 'typescript'
-import { ScannedRow } from '../../datamodel/entities/scanned-row'
+import { ScannedRow } from '../../datamodel/entities/scanned-row.js'
 import { FileFormat } from '@fyuld/ldm'
-import { parseTypeScript } from '../../languages/typescript'
-import { parseTerraformStringLiterals } from '../../languages/terraform'
+import { parseTypeScript } from '../../languages/typescript/index.js'
+import { parseTerraformStringLiterals } from '../../languages/terraform/index.js'
 
 const TEST_AND_BDD_FUNCTIONS = new Set([
   'Given',

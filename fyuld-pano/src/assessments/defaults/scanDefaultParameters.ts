@@ -1,8 +1,8 @@
 import * as fs from 'fs'
 import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
-import { parseTypeScript } from '../../languages/typescript'
-import { DefaultParameterDeclaration } from '../../datamodel'
+import { parseTypeScript } from '../../languages/typescript/index.js'
+import { DefaultParameterDeclaration } from '../../datamodel/index.js'
 
 const ANONYMOUS_FUNCTION = 'anonymous'
 const CONSTRUCTOR_NAME = 'constructor'

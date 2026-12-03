@@ -1,4 +1,4 @@
-import { collectErrorEntries } from './errors'
+import { collectErrorEntries } from './errors.js'
 
 export const aggregateErrors = (files: string[]) =>
   collectErrorEntries(files)

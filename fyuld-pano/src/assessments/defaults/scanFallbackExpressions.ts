@@ -1,8 +1,12 @@
 import * as fs from 'fs'
 import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
-import { parseTypeScript } from '../../languages/typescript'
-import { FallbackExpression, FallbackOperator, TERNARY } from '../../datamodel'
+import { parseTypeScript } from '../../languages/typescript/index.js'
+import {
+  FallbackExpression,
+  FallbackOperator,
+  TERNARY,
+} from '../../datamodel/index.js'
 
 const NULLISH_TEXTS = new Set(['undefined', 'null', 'void 0'])
 

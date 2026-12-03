@@ -1,6 +1,6 @@
-import { NotApplicable } from './common'
-import { Finding } from './finding'
-import { Principle } from './principle'
+import { NotApplicable } from './common.js'
+import { Finding } from './finding.js'
+import { Principle } from './principle.js'
 
 export type Remark = {
   label?: string

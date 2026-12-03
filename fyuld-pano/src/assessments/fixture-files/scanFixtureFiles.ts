@@ -1,5 +1,5 @@
-import { NotApplicable } from '../../datamodel'
-import { ScannedRow } from '../../datamodel/entities/scanned-row'
+import { NotApplicable } from '../../datamodel/index.js'
+import { ScannedRow } from '../../datamodel/entities/scanned-row.js'
 
 export const scanFixtureFiles = (files: string[]): ScannedRow[] => {
   const occurrences: ScannedRow[] = []

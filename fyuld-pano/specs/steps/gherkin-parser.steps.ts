@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import { defineFeature, loadFeature } from 'jest-cucumber';
 import type { GherkinDocument, Scenario } from '@cucumber/messages';
-import { parseFeature } from '../../src/languages/gherkin';
+import { parseFeature } from '../../src/languages/gherkin/index.js';
 
 const feature = loadFeature('specs/features/gherkin-parser.feature');
 

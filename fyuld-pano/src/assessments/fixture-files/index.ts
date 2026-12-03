@@ -1,1 +1,1 @@
-export { scanFixtureFiles } from './scanFixtureFiles'
+export { scanFixtureFiles } from './scanFixtureFiles.js'

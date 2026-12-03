@@ -1,4 +1,4 @@
-import { NotApplicable } from './common'
+import { NotApplicable } from './common.js'
 
 export type Occurrence = {
   file: string | NotApplicable

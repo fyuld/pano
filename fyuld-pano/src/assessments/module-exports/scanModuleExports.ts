@@ -2,13 +2,13 @@ import * as fs from 'fs'
 import * as path from 'path'
 import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
-import { parseTypeScript } from '../../languages/typescript'
+import { parseTypeScript } from '../../languages/typescript/index.js'
 import {
   ExportKind,
   ModuleExport,
   ModuleExports,
   NotApplicable,
-} from '../../datamodel'
+} from '../../datamodel/index.js'
 
 const KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/

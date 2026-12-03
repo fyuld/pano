@@ -1,2 +1,2 @@
-export { aggregateErrors } from './aggregateErrors'
-export { aggregateThrows } from './aggregateThrows'
+export { aggregateErrors } from './aggregateErrors.js'
+export { aggregateThrows } from './aggregateThrows.js'

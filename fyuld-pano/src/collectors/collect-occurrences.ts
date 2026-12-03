@@ -1,24 +1,27 @@
 import * as fs from 'fs'
 import * as path from 'path'
-import { Occurrence, NotApplicable } from '../datamodel'
+import { Occurrence, NotApplicable } from '../datamodel/index.js'
 import { FileFormat } from '@fyuld/ldm'
-import { aggregateErrors, aggregateThrows } from '../assessments/errors'
-import { collectClassConstructors } from '../assessments/class-constructors/class-constructors'
-import { parseTypeScript } from '../languages/typescript'
-import { scanIndexFiles } from '../assessments/index-files'
-import { scanStringLiterals } from '../assessments/string-literals'
+import {
+  aggregateErrors,
+  aggregateThrows,
+} from '../assessments/errors/index.js'
+import { collectClassConstructors } from '../assessments/class-constructors/class-constructors.js'
+import { parseTypeScript } from '../languages/typescript/index.js'
+import { scanIndexFiles } from '../assessments/index-files/index.js'
+import { scanStringLiterals } from '../assessments/string-literals/index.js'
 import {
   scanDeclarations,
   CLASS_DECLARATION_KIND,
-} from '../assessments/duplicate-declarations'
-import { scanConditionalExpressions } from '../assessments/conditional-expressions'
-import { scanFixtureFiles } from '../assessments/fixture-files'
+} from '../assessments/duplicate-declarations/index.js'
+import { scanConditionalExpressions } from '../assessments/conditional-expressions/index.js'
+import { scanFixtureFiles } from '../assessments/fixture-files/index.js'
 import {
   scanFallbackExpressions,
   scanDefaultParameters,
-} from '../assessments/defaults'
-import { scanModuleExports } from '../assessments/module-exports'
-import { ScannedRow } from '../datamodel/entities/scanned-row'
+} from '../assessments/defaults/index.js'
+import { scanModuleExports } from '../assessments/module-exports/index.js'
+import { ScannedRow } from '../datamodel/entities/scanned-row.js'
 
 export type OccurrenceBucket = {
   key: string

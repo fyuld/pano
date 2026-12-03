@@ -1,8 +1,9 @@
 {
   "name": "@fyuld/pano",
-  "version": "0.6.2",
+  "version": "0.6.5",
   "description": "Panopticum. Your friendly neigbrourhood big brother for all your AI agents",
   "main": "dist/pano.js",
+  "type": "module",
   "bin": {
     "pano": "dist/pano.js"
   },
@@ -13,22 +14,23 @@
   },
   "scripts": {
     "build": "npm run clean && npm run checks && npm run tsc",
-    "pano": "ts-node src/pano.ts run",
+    "pano": "node --loader ts-node/esm src/pano.ts run",
     "pub": "npm run build && npm publish",
     "tsc": "tsc",
     "watch": "tsc --watch",
     "clean": "rm -rf dist",
-    "test": "jest && npm run pano",
+    "jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test": "npm run jest && npm run pano",
     "checks": "npm run test && npm run format",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
+    "test:watch": "npm run jest -- --watch",
+    "test:coverage": "npm run jest -- --coverage",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json}\"",
-    "try:analyze": "ts-node src/pano.ts analyze",
-    "try:assess": "ts-node src/pano.ts assess",
-    "try:run": "ts-node src/pano.ts run",
-    "try:taskify": "ts-node src/pano.ts taskify",
-    "try:clean": "ts-node src/pano.ts clean"
+    "try:analyze": "node --loader ts-node/esm src/pano.ts analyze",
+    "try:assess": "node --loader ts-node/esm src/pano.ts assess",
+    "try:run": "node --loader ts-node/esm src/pano.ts run",
+    "try:taskify": "node --loader ts-node/esm src/pano.ts taskify",
+    "try:clean": "node --loader ts-node/esm src/pano.ts clean"
   },
   "devDependencies": {
     "@fyuld/jest-cucumber-utils": "^1.2.0",

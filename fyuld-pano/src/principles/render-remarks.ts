@@ -1,5 +1,5 @@
-import { Remark } from '../datamodel'
-import { PrincipleVerdict } from './run-principles'
+import { Remark } from '../datamodel/index.js'
+import { PrincipleVerdict } from './run-principles.js'
 
 export const remarksOf = (verdicts: PrincipleVerdict[]): Remark[] =>
   verdicts.flatMap((verdict) =>

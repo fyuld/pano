@@ -1,2 +1,2 @@
-export * from './parser'
-export * from './comments'
+export * from './parser.js'
+export * from './comments.js'

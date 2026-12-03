@@ -1,7 +1,7 @@
 import { defineFeature, loadFeature } from 'jest-cucumber';
-import { renderRunReport } from '../../src/cli/renderRunReport';
-import { PrincipleVerdict } from '../../src/principles/run-principles';
-import { ViolationRow } from '../../src/principles/violation-to-be-renamed-to-remark';
+import { renderRunReport } from '../../src/cli/renderRunReport.js';
+import { PrincipleVerdict } from '../../src/principles/run-principles.js';
+import { ViolationRow } from '../../src/principles/violation-to-be-renamed-to-remark.js';
 
 const feature = loadFeature('specs/features/run-report.feature');
 

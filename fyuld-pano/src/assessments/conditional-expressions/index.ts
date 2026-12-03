@@ -1,2 +1,2 @@
-export { scanConditionalExpressions } from './scanConditionalExpressions'
-export { findComplexConditionalExpressions } from './findComplexConditionalExpressions'
+export { scanConditionalExpressions } from './scanConditionalExpressions.js'
+export { findComplexConditionalExpressions } from './findComplexConditionalExpressions.js'

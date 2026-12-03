@@ -1,4 +1,4 @@
-import { Occurrence, Finding } from '../../datamodel'
+import { Occurrence, Finding } from '../../datamodel/index.js'
 
 export const findComplexConditionalExpressions = (
   occurrences: Occurrence[]

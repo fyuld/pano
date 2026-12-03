@@ -1,5 +1,5 @@
-import { Finding } from '../datamodel'
-import { cell, columns } from './render-helpers'
+import { Finding } from '../datamodel/index.js'
+import { cell, columns } from './render-helpers.js'
 
 export const renderCsv = (rows: Finding[]): string => {
   const cols = columns(rows)

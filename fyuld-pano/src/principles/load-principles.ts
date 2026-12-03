@@ -1,8 +1,8 @@
 import * as fs from 'fs'
 import * as path from 'path'
 import { FileFormat } from '@fyuld/ldm'
-import { compilePrinciple } from '../cli/compilePrinciple'
-import { Principle, FileExtension } from '../datamodel'
+import { compilePrinciple } from '../cli/compilePrinciple.js'
+import { Principle, FileExtension } from '../datamodel/index.js'
 
 export type LoadedPrinciple = {
   principle: Principle

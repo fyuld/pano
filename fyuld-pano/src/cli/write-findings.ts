@@ -1,9 +1,9 @@
 import * as fs from 'fs'
 import * as path from 'path'
 import { PlainTextFileFormats } from '@fyuld/ldm'
-import { Finding } from '../datamodel'
-import { renderJson, renderCsv } from '../render'
-import { FindingError } from './FindingError'
+import { Finding } from '../datamodel/index.js'
+import { renderJson, renderCsv } from '../render/index.js'
+import { FindingError } from './FindingError.js'
 
 export const writeFindings = (
   findings: Finding[],

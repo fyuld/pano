@@ -1,1 +1,1 @@
-export { scanIndexFiles } from './scanIndexFiles'
+export { scanIndexFiles } from './scanIndexFiles.js'

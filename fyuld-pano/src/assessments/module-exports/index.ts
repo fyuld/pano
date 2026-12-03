@@ -1,1 +1,1 @@
-export { scanModuleExports } from './scanModuleExports'
+export { scanModuleExports } from './scanModuleExports.js'

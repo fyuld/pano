@@ -1,2 +1,5 @@
-export { scanDeclarations, CLASS_DECLARATION_KIND } from './scan-declarations'
-export { findDuplicateDeclarations } from './findDuplicateDeclarations'
+export {
+  scanDeclarations,
+  CLASS_DECLARATION_KIND,
+} from './scan-declarations.js'
+export { findDuplicateDeclarations } from './findDuplicateDeclarations.js'

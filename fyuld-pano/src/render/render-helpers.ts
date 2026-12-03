@@ -1,4 +1,4 @@
-import { Finding } from '../datamodel'
+import { Finding } from '../datamodel/index.js'
 import { isNotDefined } from '@fyuld/ldm'
 
 export const cell = (value: unknown): string => {

@@ -1,1 +1,1 @@
-export { generateBddStepsForUx } from './generateBddStepsForUx'
+export { generateBddStepsForUx } from './generateBddStepsForUx.js'

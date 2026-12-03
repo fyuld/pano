@@ -6,26 +6,29 @@ import {
   parseTypeScript,
   getAllComments,
   countCodeLines,
-} from './languages/typescript'
+} from './languages/typescript/index.js'
 import {
   collectOccurrences,
   OccurrenceBucket,
-} from './collectors/collect-occurrences'
-import { collectFindings, FindingBucket } from './collectors/collect-findings'
-import { runPrinciples } from './principles/run-principles'
-import { remarksOf } from './principles/render-remarks'
-import { loadPrinciples } from './principles/load-principles'
-import { principlesVerify } from './cli/principles-verify'
-import { renderRunReport } from './cli/renderRunReport'
-import { ConfigError } from './cli/ConfigError'
-import { writeFindings } from './cli/write-findings'
-import { writeRemarks } from './cli/write-remarks'
-import { setPretty } from './cli/format'
-import { renderMarkdownAsAnsi } from './cli/renderMarkdownAsAnsi'
-import { generateBddStepsForUx } from './bdd'
-import { PanOpticumConfig } from './datamodel'
+} from './collectors/collect-occurrences.js'
+import {
+  collectFindings,
+  FindingBucket,
+} from './collectors/collect-findings.js'
+import { runPrinciples } from './principles/run-principles.js'
+import { remarksOf } from './principles/render-remarks.js'
+import { loadPrinciples } from './principles/load-principles.js'
+import { principlesVerify } from './cli/principles-verify.js'
+import { renderRunReport } from './cli/renderRunReport.js'
+import { ConfigError } from './cli/ConfigError.js'
+import { writeFindings } from './cli/write-findings.js'
+import { writeRemarks } from './cli/write-remarks.js'
+import { setPretty } from './cli/format.js'
+import { renderMarkdownAsAnsi } from './cli/renderMarkdownAsAnsi.js'
+import { generateBddStepsForUx } from './bdd/index.js'
+import { PanOpticumConfig } from './datamodel/index.js'
 import { FileFormat, FyuldError } from '@fyuld/ldm'
-import { safelyOverwriteFile } from './cli/safely-overwrite-file'
+import { safelyOverwriteFile } from './cli/safely-overwrite-file.js'
 
 process.on('uncaughtException', (error) => {
   console.error(error instanceof FyuldError ? error.toMdString() : error)

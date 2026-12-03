@@ -1,4 +1,4 @@
-import { styled } from './format'
+import { styled } from './format.js'
 
 const NOIR_ON_COTTON = '30;48;2;245;245;240' // black text, cotton background
 

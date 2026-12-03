@@ -1,4 +1,4 @@
-import { collectErrorEntries } from './errors'
+import { collectErrorEntries } from './errors.js'
 
 export const aggregateThrows = (files: string[]) =>
   collectErrorEntries(files).flatMap((entry) =>

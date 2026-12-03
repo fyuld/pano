@@ -1,10 +1,10 @@
 import * as fs from 'fs'
 import * as path from 'path'
 import * as ts from 'typescript'
-import { NotApplicable } from '../../datamodel'
+import { NotApplicable } from '../../datamodel/index.js'
 import { FileFormat } from '@fyuld/ldm'
-import { parseTypeScript } from '../../languages/typescript'
-import { ScannedRow } from '../../datamodel/entities/scanned-row'
+import { parseTypeScript } from '../../languages/typescript/index.js'
+import { ScannedRow } from '../../datamodel/entities/scanned-row.js'
 
 const hasExportModifier = (stmt: ts.Statement): boolean => {
   const mods = (stmt as { modifiers?: readonly ts.ModifierLike[] }).modifiers

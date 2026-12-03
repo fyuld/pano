@@ -1,19 +1,14 @@
-import type { GherkinDocument } from '@cucumber/messages'
-import { PanoError } from '../../datamodel'
+import {
+  AstBuilder,
+  GherkinClassicTokenMatcher,
+  Parser,
+} from '@cucumber/gherkin'
+import { IdGenerator, type GherkinDocument } from '@cucumber/messages'
 
 export const parseFeature = (source: string): GherkinDocument => {
-  let gherkin: typeof import('@cucumber/gherkin')
-  let messages: typeof import('@cucumber/messages')
-  try {
-    gherkin = require('@cucumber/gherkin')
-    messages = require('@cucumber/messages')
-  } catch {
-    throw PanoError.missingDependency('@cucumber/gherkin @cucumber/messages')
-  }
-
-  const parser = new gherkin.Parser(
-    new gherkin.AstBuilder(messages.IdGenerator.uuid()),
-    new gherkin.GherkinClassicTokenMatcher()
+  const parser = new Parser(
+    new AstBuilder(IdGenerator.uuid()),
+    new GherkinClassicTokenMatcher()
   )
   return parser.parse(source)
 }

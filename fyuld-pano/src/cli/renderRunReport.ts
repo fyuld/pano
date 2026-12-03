@@ -1,7 +1,7 @@
 import { renderMarkdownWithSchema, MdSchema } from '@fyuld/mdad'
 import { JsonObject } from '@fyuld/ldm'
-import { PrincipleVerdict } from '../principles/run-principles'
-import { ViolationRow } from '../principles/violation-to-be-renamed-to-remark'
+import { PrincipleVerdict } from '../principles/run-principles.js'
+import { ViolationRow } from '../principles/violation-to-be-renamed-to-remark.js'
 
 const PRINCIPLE_REPORT_SCHEMA: MdSchema = {
   heading: { from: '#' },
