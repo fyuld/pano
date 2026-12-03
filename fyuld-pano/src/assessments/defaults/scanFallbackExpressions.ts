@@ -2,11 +2,7 @@ import * as fs from 'fs'
 import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
 import { parseTypeScript } from '../../languages/typescript'
-import {
-  FallbackExpression,
-  FallbackOperator,
-  TERNARY,
-} from '../../datamodel'
+import { FallbackExpression, FallbackOperator, TERNARY } from '../../datamodel'
 
 const NULLISH_TEXTS = new Set(['undefined', 'null', 'void 0'])
 
@@ -50,9 +46,12 @@ const isConditionSlot = (node: ts.Expression): boolean => {
   const isForCondition = ts.isForStatement(parent) && parent.condition === node
   const isTernaryCondition =
     ts.isConditionalExpression(parent) && parent.condition === node
-  const isInsideLogic = isLogicalNot(parent as ts.Expression) || isLogicalBinary(parent)
+  const isInsideLogic =
+    isLogicalNot(parent as ts.Expression) || isLogicalBinary(parent)
   if (ts.isParenthesizedExpression(parent)) return isConditionSlot(parent)
-  return isLoopOrIfCondition || isForCondition || isTernaryCondition || isInsideLogic
+  return (
+    isLoopOrIfCondition || isForCondition || isTernaryCondition || isInsideLogic
+  )
 }
 
 const testedValueOf = (
@@ -141,8 +140,7 @@ export const scanFallbackExpressions = (
     const visit = (node: ts.Node): void => {
       if (ts.isBinaryExpression(node)) {
         const operator = binaryOperatorOf(node)
-        const isValueFallback =
-          operator !== undefined && !isConditionSlot(node)
+        const isValueFallback = operator !== undefined && !isConditionSlot(node)
         if (isValueFallback) {
           push(operator as FallbackOperator, node, node.left, node.right)
         }

@@ -6,13 +6,7 @@ import { parseTypeScript } from '../../languages/typescript'
 import { parseTerraformDeclarations } from '../../languages/terraform'
 
 type DeclarationKind =
-  | 'constant'
-  | 'variable'
-  | 'function'
-  | 'class'
-  | 'type'
-  | 'interface'
-  | 'enum'
+  'constant' | 'variable' | 'function' | 'class' | 'type' | 'interface' | 'enum'
 
 export const CLASS_DECLARATION_KIND: DeclarationKind = 'class'
 
@@ -56,7 +50,11 @@ export const scanDeclarations = (files: string[]): ScannedRow[] => {
 
     for (const declaration of sourceFile.statements) {
       const exported = isExported(declaration)
-      const push = (name: string, kind: DeclarationKind, node: ts.Node): void => {
+      const push = (
+        name: string,
+        kind: DeclarationKind,
+        node: ts.Node
+      ): void => {
         const line = lineOf(node, sourceFile)
         occurrences.push({
           name,

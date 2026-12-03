@@ -38,9 +38,7 @@ export const getTrailingComments = (
   return ranges ? ranges.map((r) => fromRange(r, sourceFile.text)) : []
 }
 
-export const getAllComments = (
-  sourceFile: ts.SourceFile
-): CommentLexeme[] => {
+export const getAllComments = (sourceFile: ts.SourceFile): CommentLexeme[] => {
   const seen = new Set<number>()
   const all: CommentLexeme[] = []
   const collect = (comments: CommentLexeme[]) => {

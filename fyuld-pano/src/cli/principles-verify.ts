@@ -1,6 +1,6 @@
 import * as fs from 'fs'
 import * as path from 'path'
-import { compilePrinciple } from './compile-principle'
+import { compilePrinciple } from './compilePrinciple'
 import { FileFormat } from '@fyuld/ldm'
 import { FileExtension } from '../datamodel'
 

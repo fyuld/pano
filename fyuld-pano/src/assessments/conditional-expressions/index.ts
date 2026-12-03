@@ -1,2 +1,2 @@
-export { scanConditionalExpressions } from './scan-conditional-expressions'
-export { findComplexConditionalExpressions } from './find-complex-conditional-expressions'
+export { scanConditionalExpressions } from './scanConditionalExpressions'
+export { findComplexConditionalExpressions } from './findComplexConditionalExpressions'

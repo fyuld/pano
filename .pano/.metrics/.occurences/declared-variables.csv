@@ -1,3 +1,0 @@
-name,kind,exported,file,line,code,package,language
-usePretty,variable,false,fyuld-pano/src/cli/format.ts,1,let usePretty = true,fyuld-pano,typescript
-plainFormatting,variable,false,fyuld-pano/src/pano.ts,237,let plainFormatting = false,fyuld-pano,typescript
