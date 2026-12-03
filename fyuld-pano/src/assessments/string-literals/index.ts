@@ -1,2 +1,2 @@
-export { scanStringLiterals } from './scan-string-literals'
-export { findDuplicateStringLiterals } from './find-duplicate-string-literals'
+export { scanStringLiterals } from './scanStringLiterals'
+export { findDuplicateStringLiterals } from './findDuplicateStringLiterals'

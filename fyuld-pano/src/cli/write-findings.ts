@@ -3,7 +3,7 @@ import * as path from 'path'
 import { PlainTextFileFormats } from '@fyuld/ldm'
 import { Finding } from '../datamodel'
 import { renderJson, renderCsv } from '../render'
-import { FindingError } from './finding-error'
+import { FindingError } from './FindingError'
 
 export const writeFindings = (
   findings: Finding[],

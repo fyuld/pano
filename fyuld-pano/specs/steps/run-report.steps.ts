@@ -1,5 +1,5 @@
 import { defineFeature, loadFeature } from 'jest-cucumber';
-import { renderRunReport } from '../../src/cli/render-run-report';
+import { renderRunReport } from '../../src/cli/renderRunReport';
 import { PrincipleVerdict } from '../../src/principles/run-principles';
 import { ViolationRow } from '../../src/principles/violation-to-be-renamed-to-remark';
 

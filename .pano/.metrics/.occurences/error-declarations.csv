@@ -1,4 +1,0 @@
-label,file,line,reasons,inheritancePath,package,language
-PanoError,fyuld-pano/src/datamodel/errors/pano-error.ts,4,error-postfix;extends-error;thrown,PanoError;FyuldError;Error,fyuld-pano,typescript
-ConfigError,fyuld-pano/src/cli/config-error.ts,3,error-postfix;extends-error;thrown,ConfigError;FyuldError;Error,fyuld-pano,typescript
-FindingError,fyuld-pano/src/cli/finding-error.ts,3,error-postfix;extends-error;thrown,FindingError;FyuldError;Error,fyuld-pano,typescript
