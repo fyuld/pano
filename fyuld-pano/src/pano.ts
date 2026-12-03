@@ -14,7 +14,7 @@ import {
 import { collectFindings, FindingBucket } from './collectors/collect-findings'
 import { runPrinciples } from './principles/run-principles'
 import { remarksOf } from './principles/render-remarks'
-import { principlesCompile } from './cli/principles-compile'
+import { loadPrinciples } from './principles/load-principles'
 import { principlesVerify } from './cli/principles-verify'
 import { renderRunReport } from './cli/render-run-report'
 import { ConfigError } from './cli/config-error'
@@ -23,7 +23,7 @@ import { writeRemarks } from './cli/write-remarks'
 import { setPretty } from './cli/format'
 import { renderMarkdownAsAnsi } from './cli/render-markdown-ansi'
 import { generateBddStepsForUx } from './bdd'
-import { PanOpticumConfig, Principle, FileExtension } from './datamodel'
+import { PanOpticumConfig } from './datamodel'
 import { FileFormat, FyuldError } from '@fyuld/ldm'
 import { safelyOverwriteFile } from './cli/safely-overwrite-file'
 
@@ -47,7 +47,6 @@ const DefaultBddFeaturesDirectory = 'features'
 const DefaultStoriesDirectory = 'stories'
 const DefaultBddFeatureExtension = '.feature'
 const DefaultPrinciplesDirectory = 'principles'
-const DefaultCompiledPrinciplesDirectory = '.compiled-principles'
 
 const expandGlob = (pattern: string, baseDir: string): string[] => {
   const parts = pattern.split('/')
@@ -187,32 +186,13 @@ const evaluatePrinciples = (
       findingBuckets.map((bucket) => [bucket.key, bucket.findings])
     ),
   }
-  const compiledDir = path.join(
-    principlesDir,
-    DefaultCompiledPrinciplesDirectory
-  )
-  if (!fs.existsSync(compiledDir)) {
-    principlesCompile(principlesDir, compiledDir)
-  }
-  const compiledFiles = fs
-    .readdirSync(compiledDir)
-    .filter((file) => file.endsWith(FileExtension.Json))
-  const principles = compiledFiles.map(
-    (file) =>
-      JSON.parse(
-        fs.readFileSync(path.join(compiledDir, file), FileFormat.Utf8)
-      ) as Principle
-  )
-  const verdicts = runPrinciples(principles, doc).map((verdict, index) => ({
+  const loaded = loadPrinciples(principlesDir)
+  const verdicts = runPrinciples(
+    loaded.map((entry) => entry.principle),
+    doc
+  ).map((verdict, index) => ({
     ...verdict,
-    mdFile: path.relative(
-      repoRoot,
-      path.join(
-        principlesDir,
-        path.basename(compiledFiles[index], FileExtension.Json) +
-          FileExtension.Md
-      )
-    ),
+    mdFile: path.relative(repoRoot, loaded[index].mdFile),
   }))
 
   let remarkId = 0
@@ -245,8 +225,7 @@ Commands:
   generate bdd-steps ux <path>  Generate Playwright-BDD step stubs (alias: gen)
   run <dirs...>                 Collect metrics and run principles against them
   taskify [ids...]              Write remarks as a .tasks/<timestamp>-Tasks.md checklist
-  clean                         Delete generated metrics and compiled principles
-  principles compile            Compile .pano/principles/*.md to .pano/principles/.compiled-principles/
+  clean                         Delete generated metrics
   principles verify             Validate principle .md files
   help                          Show this message
 
@@ -394,12 +373,7 @@ if (subcommand === 'analyze') {
   const configDir = path.dirname(configPath)
   const principlesDir = path.join(configDir, DefaultPrinciplesDirectory)
   const [action] = directories
-  if (action === 'compile') {
-    const outDir = path.join(principlesDir, DefaultCompiledPrinciplesDirectory)
-    for (const c of principlesCompile(principlesDir, outDir)) {
-      console.log(`${c.name} -> ${c.out}`)
-    }
-  } else if (action === 'verify') {
+  if (action === 'verify') {
     let allValid = true
     for (const result of principlesVerify(principlesDir)) {
       if (result.valid) {
@@ -466,15 +440,8 @@ if (subcommand === 'analyze') {
   const configPath = findConfig(process.cwd())
   const configDir = path.dirname(configPath)
   const metricsDir = path.join(configDir, METRICS_DIR)
-  const compiledDir = path.join(
-    configDir,
-    DefaultPrinciplesDirectory,
-    DefaultCompiledPrinciplesDirectory
-  )
   fs.rmSync(metricsDir, { recursive: true, force: true })
-  fs.rmSync(compiledDir, { recursive: true, force: true })
   console.log(`Removed ${metricsDir}`)
-  console.log(`Removed ${compiledDir}`)
 } else {
   printHelp()
 }

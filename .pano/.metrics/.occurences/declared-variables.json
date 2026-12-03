@@ -2,6 +2,7 @@
   {
     "name": "usePretty",
     "kind": "variable",
+    "exported": false,
     "file": "fyuld-pano/src/cli/format.ts",
     "line": 1,
     "code": "let usePretty = true",
@@ -11,8 +12,9 @@
   {
     "name": "plainFormatting",
     "kind": "variable",
+    "exported": false,
     "file": "fyuld-pano/src/pano.ts",
-    "line": 258,
+    "line": 237,
     "code": "let plainFormatting = false",
     "package": "fyuld-pano",
     "language": "typescript"

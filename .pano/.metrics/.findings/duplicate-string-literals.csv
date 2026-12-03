@@ -10,23 +10,26 @@ value,name,type,length,usage,file,line,code,package,language,numUsed
 ' | ',join,string,3,function,fyuld-pano/src/render/render-md.ts,8,`| ${cols.join(' | ')} |`,,fyuld-pano,typescript,3
 ' | ',join,string,3,function,fyuld-pano/src/render/render-md.ts,9,`| ${cols.map(() => '---').join(' | ')} |`,,fyuld-pano,typescript,3
 ' | ',join,string,3,function,fyuld-pano/src/render/render-md.ts,10,...rows.map((row) => `| ${cols.map((c) => cell(row[c])).join(' | ')} |`),,fyuld-pano,typescript,3
-',',split,string,1,function,fyuld-pano/src/pano.ts,434,.split(','),fyuld-pano,typescript,4
-',',join,string,1,function,fyuld-pano/src/pano.ts,433,.join(','),fyuld-pano,typescript,4
+',',split,string,1,function,fyuld-pano/src/pano.ts,408,.split(','),fyuld-pano,typescript,4
+',',join,string,1,function,fyuld-pano/src/pano.ts,407,.join(','),fyuld-pano,typescript,4
 ',',join,string,1,function,fyuld-pano/src/render/render-csv.ts,8,cols.join(','),,fyuld-pano,typescript,4
 ',',join,string,1,function,fyuld-pano/src/render/render-csv.ts,9,...rows.map((row) => cols.map((c) => cell(row[c])).join(',')),,fyuld-pano,typescript,4
 ':**',includes,string,3,function,fyuld-pano/src/cli/render-markdown-ansi.ts,55,const isBoldKeyValueLine = line.startsWith('**') && line.includes(':**'),fyuld-pano,typescript,2
 ':**',indexOf,string,3,function,fyuld-pano/src/cli/render-markdown-ansi.ts,57,const colonIdx = line.indexOf(':**'),fyuld-pano,typescript,2
 '..',join,string,2,function,fyuld-pano/src/cli/compile-principle.ts,9,path.join(__dirname, '..', '..', 'schemas', 'principle.mdschema.json'),,fyuld-pano,typescript,2
 '..',join,string,2,function,fyuld-pano/src/cli/compile-principle.ts,9,path.join(__dirname, '..', '..', 'schemas', 'principle.mdschema.json'),,fyuld-pano,typescript,2
-'.ts',endsWith,string,3,function,fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts,28,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,5
-'.ts',endsWith,string,3,function,fyuld-pano/src/collectors/collect-occurrences.ts,59,.filter((file) => file.endsWith('.ts')),fyuld-pano,typescript,5
-'.ts',endsWith,string,3,function,fyuld-pano/src/pano.ts,297,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,5
-'.ts',endsWith,string,3,function,fyuld-pano/src/pano.ts,364,} else if (inputPath.endsWith('.ts')) {,fyuld-pano,typescript,5
-'.ts',basename,string,3,function,fyuld-pano/src/pano.ts,365,const base = path.basename(inputPath, '.ts'),fyuld-pano,typescript,5
-'/',split,string,1,function,fyuld-pano/src/collectors/collect-occurrences.ts,32,const pkg = typeof rel === 'string' ? (rel.split('/')[0] ?? '') : '',fyuld-pano,typescript,2
-'/',split,string,1,function,fyuld-pano/src/pano.ts,53,const parts = pattern.split('/'),fyuld-pano,typescript,2
-'=',indexOf,string,1,function,fyuld-pano/src/pano.ts,262,const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2),fyuld-pano,typescript,2
-'=',indexOf,string,1,function,fyuld-pano/src/pano.ts,262,const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2),fyuld-pano,typescript,2
+'.ts',endsWith,string,3,function,fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts,29,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,8
+'.ts',endsWith,string,3,function,fyuld-pano/src/assessments/defaults/scan-default-parameters.ts,44,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,8
+'.ts',endsWith,string,3,function,fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts,113,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,8
+'.ts',endsWith,string,3,function,fyuld-pano/src/assessments/module-exports/scan-module-exports.ts,143,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,8
+'.ts',endsWith,string,3,function,fyuld-pano/src/collectors/collect-occurrences.ts,74,.filter((file) => file.endsWith('.ts')),fyuld-pano,typescript,8
+'.ts',endsWith,string,3,function,fyuld-pano/src/pano.ts,276,if (!file.endsWith('.ts')) continue,fyuld-pano,typescript,8
+'.ts',endsWith,string,3,function,fyuld-pano/src/pano.ts,343,} else if (inputPath.endsWith('.ts')) {,fyuld-pano,typescript,8
+'.ts',basename,string,3,function,fyuld-pano/src/pano.ts,344,const base = path.basename(inputPath, '.ts'),fyuld-pano,typescript,8
+'/',split,string,1,function,fyuld-pano/src/collectors/collect-occurrences.ts,40,const pkg = typeof rel === 'string' ? (rel.split('/')[0] ?? '') : '',fyuld-pano,typescript,2
+'/',split,string,1,function,fyuld-pano/src/pano.ts,52,const parts = pattern.split('/'),fyuld-pano,typescript,2
+'=',indexOf,string,1,function,fyuld-pano/src/pano.ts,241,const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2),fyuld-pano,typescript,2
+'=',indexOf,string,1,function,fyuld-pano/src/pano.ts,241,const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2),fyuld-pano,typescript,2
 '1',styled,string,1,function,fyuld-pano/src/cli/render-markdown-ansi.ts,61,console.log(`  ${styled('1', key + ':')}`),fyuld-pano,typescript,3
 '1',styled,string,1,function,fyuld-pano/src/cli/render-markdown-ansi.ts,69,console.log(`  ${styled('1', 'Remarks:')}`),fyuld-pano,typescript,3
 '1',styled,string,1,function,fyuld-pano/src/cli/render-markdown-ansi.ts,89,const boldId = styled('1', id) + '  ',fyuld-pano,typescript,3

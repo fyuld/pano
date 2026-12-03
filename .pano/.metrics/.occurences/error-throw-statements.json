@@ -15,7 +15,7 @@
   {
     "label": "ConfigError",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 105,
+    "line": 104,
     "instantiation": "factory",
     "inheritancePath": [
       "ConfigError",

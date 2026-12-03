@@ -1,4 +1,4 @@
-import { collectErrorEntries } from "./errors";
+import { collectErrorEntries } from './errors'
 
 export const aggregateErrors = (files: string[]) =>
   collectErrorEntries(files)
@@ -9,4 +9,4 @@ export const aggregateErrors = (files: string[]) =>
       line: entry.declaredAt!.line,
       reasons: entry.reasons,
       inheritancePath: entry.inheritancePath,
-    }));
+    }))

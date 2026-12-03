@@ -1,24 +1,24 @@
-import * as ts from "typescript";
+import * as ts from 'typescript'
 
-export type ErrorReason = "extends-error" | "error-postfix" | "thrown";
+export type ErrorReason = 'extends-error' | 'error-postfix' | 'thrown'
 
-export type DeclaredError = {
-  name: string;
-  file: string;
-  line: number;
-  reasons: ErrorReason[];
-};
+export type ErrorDeclaration = {
+  name: string
+  file: string
+  line: number
+  reasons: ErrorReason[]
+}
 
-const nameLooksLikeError = (name: string): boolean => name.endsWith("Error");
+const nameLooksLikeError = (name: string): boolean => name.endsWith('Error')
 
 const lineOf = (sourceFile: ts.SourceFile, node: ts.Node): number =>
-  sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1;
+  sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1
 
 export const aggregateErrorDeclarations = (
   sourceFile: ts.SourceFile,
-  filePath: string,
-): DeclaredError[] => {
-  const out: DeclaredError[] = [];
+  filePath: string
+): ErrorDeclaration[] => {
+  const out: ErrorDeclaration[] = []
   const visit = (node: ts.Node): void => {
     const isErrorTypeDeclaration =
       (ts.isClassDeclaration(node) ||
@@ -26,17 +26,17 @@ export const aggregateErrorDeclarations = (
         ts.isTypeAliasDeclaration(node) ||
         ts.isEnumDeclaration(node)) &&
       node.name !== undefined &&
-      nameLooksLikeError(node.name.text);
+      nameLooksLikeError(node.name.text)
     if (isErrorTypeDeclaration) {
       out.push({
         name: node.name!.text,
         file: filePath,
         line: lineOf(sourceFile, node.name!),
-        reasons: ["error-postfix"],
-      });
+        reasons: ['error-postfix'],
+      })
     }
-    node.forEachChild(visit);
-  };
-  visit(sourceFile);
-  return out;
-};
+    node.forEachChild(visit)
+  }
+  visit(sourceFile)
+  return out
+}

@@ -1,12 +1,1 @@
-[
-  {
-    "kind": "ternary",
-    "condition": "threshold !== undefined && cost <= threshold",
-    "numTerms": 2,
-    "file": "fyuld-pano/src/cli/render-run-report.ts",
-    "line": 63,
-    "code": "threshold !== undefined && cost <= threshold",
-    "package": "fyuld-pano",
-    "language": "typescript"
-  }
-]
+[]

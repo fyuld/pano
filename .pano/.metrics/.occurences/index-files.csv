@@ -1,13 +1,15 @@
 file,line,imports,reExports,exports,declarations,package,language
 fyuld-pano/src/assessments/conditional-expressions/index.ts,not-applicable,0,2,0,0,fyuld-pano,typescript
+fyuld-pano/src/assessments/defaults/index.ts,not-applicable,0,2,0,0,fyuld-pano,typescript
 fyuld-pano/src/assessments/duplicate-declarations/index.ts,not-applicable,0,2,0,0,fyuld-pano,typescript
 fyuld-pano/src/assessments/errors/index.ts,not-applicable,0,2,0,0,fyuld-pano,typescript
 fyuld-pano/src/assessments/fixture-files/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript
 fyuld-pano/src/assessments/index-files/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript
+fyuld-pano/src/assessments/module-exports/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript
 fyuld-pano/src/assessments/string-literals/index.ts,not-applicable,0,2,0,0,fyuld-pano,typescript
 fyuld-pano/src/bdd/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript
 fyuld-pano/src/datamodel/config/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript
-fyuld-pano/src/datamodel/entities/index.ts,not-applicable,0,6,0,0,fyuld-pano,typescript
+fyuld-pano/src/datamodel/entities/index.ts,not-applicable,0,9,0,0,fyuld-pano,typescript
 fyuld-pano/src/datamodel/errors/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript
 fyuld-pano/src/datamodel/index.ts,not-applicable,0,3,0,0,fyuld-pano,typescript
 fyuld-pano/src/languages/gherkin/index.ts,not-applicable,0,1,0,0,fyuld-pano,typescript

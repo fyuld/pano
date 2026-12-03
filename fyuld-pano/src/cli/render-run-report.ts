@@ -59,10 +59,10 @@ const renderPrinciple = (
   }
   const cost = p.preferences.points * verdict.violations.length
   const threshold = p.preferences.threshold
-  const status =
-    threshold !== undefined && cost <= threshold
-      ? `Acceptable (${verdict.violations.length} Remarks)`
-      : `${verdict.violations.length} Remarks`
+  const isCostWithinThreshold = threshold !== undefined && cost <= threshold
+  const status = isCostWithinThreshold
+    ? `Acceptable (${verdict.violations.length} Remarks)`
+    : `${verdict.violations.length} Remarks`
   const json: Record<string, unknown> = {
     heading: `Principle — ${p.name}: ${status}`,
   }

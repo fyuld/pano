@@ -8,7 +8,7 @@
 
 ## Description
 
-Errors should comply with RFC 7807 standard.
+Errors should comply with RFC 7807 standard, so they contain required fields.
 
 ## Purpose
 
@@ -22,8 +22,8 @@ When extending the `FyuldError` class make sure to keep constructor protected, t
 
 ### Constraints
 
-- $.errorThrowStatements[?(!@.inheritancePath.includes('FyuldError'))]
+- $.errorDeclarations[?(!@.inheritancePath.includes('FyuldError'))]
 
 ### Default Agent Recommendation
 
-None
+Special recommendation not required.

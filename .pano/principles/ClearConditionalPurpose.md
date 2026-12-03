@@ -8,7 +8,7 @@
 
 ## Description
 
-Conditional expressions should be clear to follow and simple to understand.
+Conditional expressions should be clear to follow and simple to understand. Use purposefully named variables and constants instead of multiple checks.
 
 ## Purpose
 

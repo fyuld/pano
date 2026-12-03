@@ -3,6 +3,7 @@ import * as ts from 'typescript'
 import { FileFormat } from '@fyuld/ldm'
 import { parseTypeScript } from '../../languages/typescript'
 import { ScannedRow } from '../../datamodel/entities/scanned-row'
+import { TERNARY } from '../../datamodel'
 
 const isLogicalBinaryExpression = (
   node: ts.Expression
@@ -58,7 +59,7 @@ export const scanConditionalExpressions = (files: string[]): ScannedRow[] => {
       } else if (ts.isSwitchStatement(node)) {
         push('switch', node, node.expression)
       } else if (ts.isConditionalExpression(node)) {
-        push('ternary', node, node.condition)
+        push(TERNARY, node, node.condition)
       }
       ts.forEachChild(node, visit)
     }

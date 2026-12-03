@@ -1,4 +1,4 @@
-name,kind,file,line,code,package,language
-ConfigError,class,fyuld-pano/src/cli/config-error.ts,3,export class ConfigError extends FyuldError {,fyuld-pano,typescript
-FindingError,class,fyuld-pano/src/cli/finding-error.ts,3,export class FindingError extends FyuldError {,fyuld-pano,typescript
-PanoError,class,fyuld-pano/src/datamodel/errors/pano-error.ts,4,export class PanoError extends FyuldError {,fyuld-pano,typescript
+name,kind,exported,file,line,code,package,language
+ConfigError,class,true,fyuld-pano/src/cli/config-error.ts,3,export class ConfigError extends FyuldError {,fyuld-pano,typescript
+FindingError,class,true,fyuld-pano/src/cli/finding-error.ts,3,export class FindingError extends FyuldError {,fyuld-pano,typescript
+PanoError,class,true,fyuld-pano/src/datamodel/errors/pano-error.ts,4,export class PanoError extends FyuldError {,fyuld-pano,typescript

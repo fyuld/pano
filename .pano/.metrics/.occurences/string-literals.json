@@ -6,8 +6,8 @@
     "length": 5,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/class-constructors/class-constructors.ts",
-    "line": 56,
-    "code": "if (current.toLowerCase().includes(\"error\")) return \"Error\";",
+    "line": 53,
+    "code": "if (current.toLowerCase().includes('error')) return 'Error'",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -18,7 +18,7 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 28,
+    "line": 29,
     "code": "if (!file.endsWith('.ts')) continue",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -30,7 +30,7 @@
     "length": 2,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 57,
+    "line": 58,
     "code": "push('if', node, node.expression)",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -42,20 +42,68 @@
     "length": 6,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 59,
+    "line": 60,
     "code": "push('switch', node, node.expression)",
     "package": "fyuld-pano",
     "language": "typescript"
   },
   {
-    "value": "'ternary'",
-    "name": "push",
+    "value": "'anonymous'",
+    "name": "ANONYMOUS_FUNCTION",
     "type": "string",
-    "length": 7,
+    "length": 9,
+    "usage": "variable",
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 7,
+    "code": "const ANONYMOUS_FUNCTION = 'anonymous'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'constructor'",
+    "name": "CONSTRUCTOR_NAME",
+    "type": "string",
+    "length": 11,
+    "usage": "variable",
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 8,
+    "code": "const CONSTRUCTOR_NAME = 'constructor'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'.ts'",
+    "name": "endsWith",
+    "type": "string",
+    "length": 3,
     "usage": "function",
-    "file": "fyuld-pano/src/assessments/conditional-expressions/scan-conditional-expressions.ts",
-    "line": 61,
-    "code": "push('ternary', node, node.condition)",
+    "file": "fyuld-pano/src/assessments/defaults/scan-default-parameters.ts",
+    "line": 44,
+    "code": "if (!file.endsWith('.ts')) continue",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'.ts'",
+    "name": "endsWith",
+    "type": "string",
+    "length": 3,
+    "usage": "function",
+    "file": "fyuld-pano/src/assessments/defaults/scan-fallback-expressions.ts",
+    "line": 113,
+    "code": "if (!file.endsWith('.ts')) continue",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'class'",
+    "name": "CLASS_DECLARATION_KIND",
+    "type": "string",
+    "length": 5,
+    "usage": "variable",
+    "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
+    "line": 17,
+    "code": "export const CLASS_DECLARATION_KIND: DeclarationKind = 'class'",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -66,7 +114,7 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 32,
+    "line": 41,
     "code": "if (file.endsWith('.tf')) {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -78,20 +126,8 @@
     "length": 8,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 69,
+    "line": 86,
     "code": "push(declaration.name!.text, 'function', declaration)",
-    "package": "fyuld-pano",
-    "language": "typescript"
-  },
-  {
-    "value": "'class'",
-    "name": "push",
-    "type": "string",
-    "length": 5,
-    "usage": "function",
-    "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 71,
-    "code": "push(declaration.name!.text, 'class', declaration)",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -102,7 +138,7 @@
     "length": 4,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 73,
+    "line": 90,
     "code": "push(declaration.name.text, 'type', declaration)",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -114,8 +150,20 @@
     "length": 9,
     "usage": "function",
     "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
-    "line": 75,
+    "line": 92,
     "code": "push(declaration.name.text, 'interface', declaration)",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'enum'",
+    "name": "push",
+    "type": "string",
+    "length": 4,
+    "usage": "function",
+    "file": "fyuld-pano/src/assessments/duplicate-declarations/scan-declarations.ts",
+    "line": 94,
+    "code": "push(declaration.name.text, 'enum', declaration)",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -127,7 +175,7 @@
     "usage": "function",
     "file": "fyuld-pano/src/assessments/errors/error-declarations.ts",
     "line": 12,
-    "code": "const nameLooksLikeError = (name: string): boolean => name.endsWith(\"Error\");",
+    "code": "const nameLooksLikeError = (name: string): boolean => name.endsWith('Error')",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -139,7 +187,7 @@
     "usage": "function",
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 84,
-    "code": "if (name.startsWith(\"__\")) return undefined;",
+    "code": "if (name.startsWith('__')) return undefined",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -151,7 +199,7 @@
     "usage": "function",
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 140,
-    "code": "addReason(entry, \"extends-error\");",
+    "code": "addReason(entry, 'extends-error')",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -163,7 +211,7 @@
     "usage": "function",
     "file": "fyuld-pano/src/assessments/errors/errors.ts",
     "line": 158,
-    "code": "addReason(entry, \"thrown\");",
+    "code": "addReason(entry, 'thrown')",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -176,6 +224,18 @@
     "file": "fyuld-pano/src/assessments/fixture-files/scan-fixture-files.ts",
     "line": 7,
     "code": "if (!file.toLowerCase().includes('fixture')) continue",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'.ts'",
+    "name": "endsWith",
+    "type": "string",
+    "length": 3,
+    "usage": "function",
+    "file": "fyuld-pano/src/assessments/module-exports/scan-module-exports.ts",
+    "line": 143,
+    "code": "if (!file.endsWith('.ts')) continue",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -199,7 +259,7 @@
     "usage": "variable",
     "file": "fyuld-pano/src/bdd/generate-bdd-steps-for-ux.ts",
     "line": 11,
-    "code": "let lastKind: StepKind = \"Given\";",
+    "code": "let lastKind: StepKind = 'Given'",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -211,7 +271,7 @@
     "usage": "function",
     "file": "fyuld-pano/src/bdd/generate-bdd-steps-for-ux.ts",
     "line": 42,
-    "code": ") => `${s.kind}(\\`${s.text.replace(/`/g, \"\\\\`\")}\\`, async ({ page }) => {",
+    "code": ") => `${s.kind}(\\`${s.text.replace(/`/g, '\\\\`')}\\`, async ({ page }) => {",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -570,7 +630,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 32,
+    "line": 40,
     "code": "const pkg = typeof rel === 'string' ? (rel.split('/')[0] ?? '') : ''",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -582,7 +642,7 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/collectors/collect-occurrences.ts",
-    "line": 59,
+    "line": 74,
     "code": ".filter((file) => file.endsWith('.ts'))",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -596,6 +656,18 @@
     "file": "fyuld-pano/src/datamodel/entities/common.ts",
     "line": 1,
     "code": "export const NotApplicable = 'not-applicable'",
+    "package": "fyuld-pano",
+    "language": "typescript"
+  },
+  {
+    "value": "'ternary'",
+    "name": "TERNARY",
+    "type": "string",
+    "length": 7,
+    "usage": "variable",
+    "file": "fyuld-pano/src/datamodel/entities/fallback-expression.ts",
+    "line": 1,
+    "code": "export const TERNARY = 'ternary'",
     "package": "fyuld-pano",
     "language": "typescript"
   },
@@ -840,25 +912,13 @@
     "language": "typescript"
   },
   {
-    "value": "'.compiled-principles'",
-    "name": "DefaultCompiledPrinciplesDirectory",
-    "type": "string",
-    "length": 20,
-    "usage": "variable",
-    "file": "fyuld-pano/src/pano.ts",
-    "line": 50,
-    "code": "const DefaultCompiledPrinciplesDirectory = '.compiled-principles'",
-    "package": "fyuld-pano",
-    "language": "typescript"
-  },
-  {
     "value": "'/'",
     "name": "split",
     "type": "string",
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 53,
+    "line": 52,
     "code": "const parts = pattern.split('/')",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -870,7 +930,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 58,
+    "line": 57,
     "code": "if (!part.includes('*')) {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -882,7 +942,7 @@
     "length": 2,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 66,
+    "line": 65,
     "code": "const regex = new RegExp('^' + part.replace(/\\*/g, '.*') + '$')",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -894,7 +954,7 @@
     "length": 2,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 261,
+    "line": 240,
     "code": "if (a.startsWith('--')) {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -906,7 +966,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 262,
+    "line": 241,
     "code": "const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2)",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -918,7 +978,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 262,
+    "line": 241,
     "code": "const name = a.indexOf('=') >= 0 ? a.slice(2, a.indexOf('=')) : a.slice(2)",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -930,7 +990,7 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 297,
+    "line": 276,
     "code": "if (!file.endsWith('.ts')) continue",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -942,7 +1002,7 @@
     "length": 9,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 334,
+    "line": 313,
     "code": "'.steps.ts'",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -954,7 +1014,7 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 364,
+    "line": 343,
     "code": "} else if (inputPath.endsWith('.ts')) {",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -966,7 +1026,7 @@
     "length": 3,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 365,
+    "line": 344,
     "code": "const base = path.basename(inputPath, '.ts')",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -978,7 +1038,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 434,
+    "line": 408,
     "code": ".split(',')",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -990,7 +1050,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 433,
+    "line": 407,
     "code": ".join(',')",
     "package": "fyuld-pano",
     "language": "typescript"
@@ -1002,7 +1062,7 @@
     "length": 1,
     "usage": "function",
     "file": "fyuld-pano/src/pano.ts",
-    "line": 462,
+    "line": 436,
     "code": "const outPath = path.join(tasksDir, `${stamp.replace(/[:.]/g, '-')}-Tasks.md`)",
     "package": "fyuld-pano",
     "language": "typescript"
