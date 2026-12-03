@@ -1,6 +1,6 @@
 {
   "name": "@fyuld/pano",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Panopticum. Your friendly neigbrourhood big brother for all your AI agents",
   "main": "dist/pano.js",
   "bin": {
@@ -37,8 +37,8 @@
     "jest": "^30.1.3",
     "jest-cucumber": "^4.5.0",
     "prettier": "^3.6.2",
-    "ts-node": "^10.9.2",
     "ts-jest": "^29.4.9",
+    "ts-node": "^10.9.2",
     "typescript": "^6.0.3"
   },
   "files": [
@@ -46,11 +46,15 @@
     "schemas"
   ],
   "dependencies": {
-    "@cucumber/gherkin": "^30.0.0",
-    "@cucumber/messages": "^27.0.0",
+    "@cucumber/gherkin": "^43.1.0",
+    "@cucumber/messages": "^35.0.0",
     "@fyuld/ldm": "^0.9.0",
     "@fyuld/mdad": "^0.9.0",
     "jsonpath-plus": "^10.0.0",
     "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "fsevents": false,
+    "@parcel/watcher": false
   }
 }

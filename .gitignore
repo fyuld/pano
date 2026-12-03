@@ -1,6 +1,5 @@
 .claude/
-.pano/.metrics
-.pano/principles/.compiled-principles
+.pano/**/.*
 node_modules/
 dist/
 fyuld-pano/dist
