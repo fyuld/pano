@@ -21,6 +21,7 @@ import {
   scanDefaultParameters,
 } from '../assessments/defaults/index.js'
 import { scanModuleExports } from '../assessments/module-exports/index.js'
+import { scanInterfaceDeclarations } from '../assessments/interface-declarations/index.js'
 import { ScannedRow } from '../datamodel/entities/scanned-row.js'
 
 export type OccurrenceBucket = {
@@ -166,6 +167,11 @@ export const collectOccurrences = (
       key: 'moduleExports',
       file: 'module-exports',
       occurrences: enrich(scanModuleExports(files), repoRoot),
+    },
+    {
+      key: 'interfaceDeclarations',
+      file: 'interface-declarations',
+      occurrences: enrich(scanInterfaceDeclarations(files), repoRoot),
     },
     ...declarationBuckets,
     ...typeDeclarationBuckets,
