@@ -33,6 +33,7 @@ defineFeature(feature, (test) => {
             constraints: [],
           },
           violations: [],
+          errors: [],
         };
       },
     );
@@ -72,6 +73,38 @@ defineFeature(feature, (test) => {
       const description = report.indexOf(verdict.principle.description!);
       const path = report.indexOf(verdict.mdFile!);
       expect(path).toBeGreaterThan(description);
+    });
+  });
+
+  test('a principle whose constraint is broken shows the error instead of All Clean', ({ given, and, when, then }) => {
+    givenPrinciple(given);
+
+    and(/^the principle lives at "(.*)"$/, (mdFile: string) => {
+      verdict.mdFile = mdFile;
+    });
+
+    and(/^the principle has (\d+) remarks?$/, (count: string) => {
+      verdict.violations = Array.from({ length: Number(count) }, (_, i) => remarkAt(i + 1));
+    });
+
+    and(/^the principle has the error "(.*)"$/, (message: string) => {
+      verdict.errors = [message];
+    });
+
+    when('the run report is rendered', () => {
+      report = renderRunReport([verdict]);
+    });
+
+    then(/^the report contains "(.*)"$/, (text: string) => {
+      expect(report).toContain(text);
+    });
+
+    and(/^the report contains "(.*)"$/, (text: string) => {
+      expect(report).toContain(text);
+    });
+
+    and(/^the report does not contain "(.*)"$/, (text: string) => {
+      expect(report).not.toContain(text);
     });
   });
 

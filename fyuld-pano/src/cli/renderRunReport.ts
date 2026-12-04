@@ -6,6 +6,7 @@ import { ViolationRow } from '../principles/violation-to-be-renamed-to-remark.js
 const PRINCIPLE_REPORT_SCHEMA: MdSchema = {
   heading: { from: '#' },
   body: { from: '# / text()', optional: true },
+  errors: { from: '# / ## Errors / items()', optional: true },
   remarks: { from: '# / ## Remarks / items()', optional: true },
 }
 
@@ -18,6 +19,7 @@ const PRINCIPLE_TASK_SCHEMA: MdSchema = {
     from: '# / ## Default Agent Recommendation / text()',
     optional: true,
   },
+  errors: { from: '# / ## Errors / items()', optional: true },
   remarks: { from: '# / ## Remarks / items()', optional: true },
 }
 
@@ -47,6 +49,17 @@ const renderPrinciple = (
   detailed: boolean
 ): string => {
   const p = verdict.principle
+  if (verdict.errors.length > 0) {
+    const errorJson: Record<string, unknown> = {
+      heading: `Principle — ${p.name}: ${verdict.errors.length} Errors`,
+      errors: verdict.errors,
+    }
+    if (verdict.mdFile) errorJson.body = verdict.mdFile
+    return renderMarkdownWithSchema(
+      errorJson as unknown as JsonObject,
+      PRINCIPLE_REPORT_SCHEMA
+    ).trimEnd()
+  }
   if (verdict.violations.length === 0) {
     const clearJson: Record<string, unknown> = {
       heading: `Principle — ${p.name}: All Clean`,

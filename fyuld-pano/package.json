@@ -1,6 +1,6 @@
 {
   "name": "@fyuld/pano",
-  "version": "0.6.8",
+  "version": "0.6.9",
   "description": "Panopticum. Your friendly neigbrourhood big brother for all your AI agents",
   "main": "dist/pano.js",
   "type": "module",

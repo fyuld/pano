@@ -1,4 +1,4 @@
-# Datamodel Is Only Data
+# Datamodel not for Behaviour or Logic
 
 ## Preferences
 
