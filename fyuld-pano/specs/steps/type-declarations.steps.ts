@@ -62,6 +62,24 @@ defineFeature(feature, (test) => {
     });
   });
 
+  test('scanner records whether a declaration name is strict PascalCase', ({ given, when, then }) => {
+    given(/^a TypeScript file "(.*)" containing:$/, (fileName: string, source: string) => {
+      writeFixture(fileName, source);
+    });
+
+    when('declarations are scanned', () => {
+      scanned = scanDeclarations(files);
+    });
+
+    then('the scanned declaration names are:', (table: Array<Record<string, string>>) => {
+      const actual = scanned.map((row) => ({
+        Name: String(row.name),
+        IsPascalCase: String(row.isPascalCase),
+      }));
+      expect(actual).toEqual(table);
+    });
+  });
+
   test('occurrence buckets separate all type declarations, the exported ones, and the exported ones without classes', ({
     given,
     when,

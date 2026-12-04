@@ -22,6 +22,7 @@ import {
 } from '../assessments/defaults/index.js'
 import { scanModuleExports } from '../assessments/module-exports/index.js'
 import { scanInterfaceDeclarations } from '../assessments/interface-declarations/index.js'
+import { scanErrorCompositions } from '../assessments/error-compositions/index.js'
 import { ScannedRow } from '../datamodel/entities/scanned-row.js'
 
 export type OccurrenceBucket = {
@@ -96,6 +97,14 @@ export const collectOccurrences = (
     (d) => d.exported === true
   )
   const typeDeclarationBuckets = [
+    {
+      key: 'behaviourDeclarations',
+      file: 'behaviour-declarations',
+      occurrences: enrich(
+        declarations.filter((d) => d.isBehaviour === true),
+        repoRoot
+      ),
+    },
     {
       key: 'typeDeclarations',
       file: 'type-declarations',
@@ -172,6 +181,11 @@ export const collectOccurrences = (
       key: 'interfaceDeclarations',
       file: 'interface-declarations',
       occurrences: enrich(scanInterfaceDeclarations(files), repoRoot),
+    },
+    {
+      key: 'errorCompositions',
+      file: 'error-compositions',
+      occurrences: enrich(scanErrorCompositions(files), repoRoot),
     },
     ...declarationBuckets,
     ...typeDeclarationBuckets,

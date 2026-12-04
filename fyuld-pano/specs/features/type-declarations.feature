@@ -21,6 +21,28 @@ Feature: Type declarations are collected with their export status
       | UserService | class     | true     |
       | COUNT       | constant  | false    |
 
+  Scenario: scanner records whether a declaration name is strict PascalCase
+    Given a TypeScript file "names.ts" containing:
+      """
+      export type HtmlParser = string
+      export type HTMLParser = string
+      export interface URL { href: string }
+      export enum Mode2 { Fast, Slow }
+      export class Scanned_Row {}
+      export class row {}
+      export const SCAN_LIMIT = 1
+      """
+    When declarations are scanned
+    Then the scanned declaration names are:
+      | Name        | IsPascalCase |
+      | HtmlParser  | true         |
+      | HTMLParser  | false        |
+      | URL         | false        |
+      | Mode2       | true         |
+      | Scanned_Row | false        |
+      | row         | false        |
+      | SCAN_LIMIT  | false        |
+
   Scenario: occurrence buckets separate all type declarations, the exported ones, and the exported ones without classes
     Given a TypeScript file "shapes.ts" containing:
       """

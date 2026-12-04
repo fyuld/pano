@@ -10,6 +10,19 @@ type DeclarationKind =
 
 export const CLASS_DECLARATION_KIND: DeclarationKind = 'class'
 
+const PASCAL_CASE = /^([A-Z][a-z0-9]+)+$/
+
+const BEHAVIOUR_INITIALIZER_KINDS = new Set<ts.SyntaxKind>([
+  ts.SyntaxKind.ArrowFunction,
+  ts.SyntaxKind.FunctionExpression,
+  ts.SyntaxKind.ClassExpression,
+])
+
+const isBehaviourInitializer = (
+  initializer: ts.Expression | undefined
+): boolean =>
+  initializer !== undefined && BEHAVIOUR_INITIALIZER_KINDS.has(initializer.kind)
+
 const lineOf = (node: ts.Node, sourceFile: ts.SourceFile): number =>
   sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile)).line + 1
 
@@ -37,6 +50,8 @@ export const scanDeclarations = (files: string[]): ScannedRow[] => {
         occurrences.push({
           name: decl.name,
           kind: decl.kind,
+          isPascalCase: PASCAL_CASE.test(decl.name),
+          isBehaviour: false,
           file,
           line: decl.line,
           code: decl.code,
@@ -53,13 +68,16 @@ export const scanDeclarations = (files: string[]): ScannedRow[] => {
       const push = (
         name: string,
         kind: DeclarationKind,
-        node: ts.Node
+        node: ts.Node,
+        isBehaviour: boolean
       ): void => {
         const line = lineOf(node, sourceFile)
         occurrences.push({
           name,
           kind,
           exported,
+          isPascalCase: PASCAL_CASE.test(name),
+          isBehaviour,
           file,
           line,
           code: codeAt(line, lines),
@@ -77,19 +95,24 @@ export const scanDeclarations = (files: string[]): ScannedRow[] => {
           (declaration.declarationList.flags & ts.NodeFlags.Const) !== 0
         for (const decl of declaration.declarationList.declarations) {
           if (ts.isIdentifier(decl.name)) {
-            push(decl.name.text, isConst ? 'constant' : 'variable', decl)
+            push(
+              decl.name.text,
+              isConst ? 'constant' : 'variable',
+              decl,
+              isBehaviourInitializer(decl.initializer)
+            )
           }
         }
       } else if (isNamedFunctionDeclaration) {
-        push(declaration.name!.text, 'function', declaration)
+        push(declaration.name!.text, 'function', declaration, true)
       } else if (isNamedClassDeclaration) {
-        push(declaration.name!.text, CLASS_DECLARATION_KIND, declaration)
+        push(declaration.name!.text, CLASS_DECLARATION_KIND, declaration, true)
       } else if (ts.isTypeAliasDeclaration(declaration)) {
-        push(declaration.name.text, 'type', declaration)
+        push(declaration.name.text, 'type', declaration, false)
       } else if (ts.isInterfaceDeclaration(declaration)) {
-        push(declaration.name.text, 'interface', declaration)
+        push(declaration.name.text, 'interface', declaration, false)
       } else if (ts.isEnumDeclaration(declaration)) {
-        push(declaration.name.text, 'enum', declaration)
+        push(declaration.name.text, 'enum', declaration, false)
       }
     }
   }
